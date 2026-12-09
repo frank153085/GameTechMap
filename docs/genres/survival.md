@@ -101,15 +101,15 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [世界分块与流式加载](../techniques/streaming.md)　按玩家位置预取地形、资源与碰撞。
-- **核心** · [存档与恢复](../techniques/save.md)　用稳定 ID 保存采集、建造和容器的变更。
-- **核心** · [内容配置](../techniques/content.md)　配方与工具要求由数据定义。
-- **按需** · [服务器权威](../techniques/authority.md)　开启联机时由服务器裁定采集与放置。
-- **按需** · [兴趣管理与视野过滤](../techniques/interest.md)　世界较大时按区域订阅发送附近变更。
-- **按需** · [实例化绘制与远近细节](../techniques/rendering.md)　植被重复且远景成本突出时采用实例化与远近细节。
-- **按需** · [程序化生成](../techniques/generation.md)　程序化地形需绑定种子与生成器版本。
-- **按需** · [资源与配置更新](../techniques/asset-updates.md)　新增地形资源需要在加载区块前安装兼容版本。
-- **按需** · [状态同步与快照复制](../techniques/state-sync.md)　联机时先传区块基线，再传附近建筑与容器的状态差量。
+- <a id="tech-streaming"></a>**核心** · [世界分块与流式加载](../techniques/streaming.md)　按玩家位置预取地形、资源与碰撞。
+- <a id="tech-save"></a>**核心** · [存档与恢复](../techniques/save.md)　用稳定 ID 保存采集、建造和容器的变更。
+- <a id="tech-content"></a>**核心** · [内容配置](../techniques/content.md)　配方与工具要求由数据定义。
+- <a id="tech-authority"></a>**按需** · [服务器权威](../techniques/authority.md)　开启联机时由服务器裁定采集与放置。
+- <a id="tech-interest"></a>**按需** · [兴趣管理与视野过滤](../techniques/interest.md)　世界较大时按区域订阅发送附近变更。
+- <a id="tech-rendering"></a>**按需** · [实例化绘制与远近细节](../techniques/rendering.md)　植被重复且远景成本突出时采用实例化与远近细节。
+- <a id="tech-generation"></a>**按需** · [程序化生成](../techniques/generation.md)　程序化地形需绑定种子与生成器版本。
+- <a id="tech-asset-updates"></a>**按需** · [资源与配置更新](../techniques/asset-updates.md)　新增地形资源需要在加载区块前安装兼容版本。
+- <a id="tech-state-sync"></a>**按需** · [状态同步与快照复制](../techniques/state-sync.md)　联机时先传区块基线，再传附近建筑与容器的状态差量。
 
 ### 可选框架
 

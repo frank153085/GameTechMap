@@ -45,6 +45,7 @@ frameworks:
 <!-- map:start -->
 
 - [动作 RPG](../genres/action-rpg.md) · 按需　加入协作战斗时由服务器裁定命中与消耗。
+- [塔防](../genres/tower-defense.md) · 按需　房主裁定争抢同一格的顺序，占地和扣费一起生效。
 - [回合制卡牌](../genres/turn-card.md) · 核心　房间校验出牌和扣费。
 - [小队合作 PvE](../genres/coop.md) · 核心　房主负责 AI、战利品与交互裁定。
 - [竞技射击](../genres/shooter.md) · 核心　服务器裁定移动合法性、弹药与命中。

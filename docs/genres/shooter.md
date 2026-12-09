@@ -92,12 +92,12 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [服务器权威](../techniques/authority.md)　服务器裁定移动合法性、弹药与命中。
-- **核心** · [移动预测与校正](../techniques/prediction.md)　本地移动预测并在确认后重演输入。
-- **核心** · [碰撞与物理](../techniques/physics.md)　射线与历史碰撞体用于即时命中查询。
-- **核心** · [房间与对局生命周期](../techniques/sessions.md)　房间锁定开局、重生与赛果提交阶段。
-- **按需** · [兴趣管理与视野过滤](../techniques/interest.md)　地图有隐蔽区域时按可见性限制对象数据。
-- **核心** · [状态同步与快照复制](../techniques/state-sync.md)　权威位置与命中结果按快照或字段复制下发。
+- <a id="tech-authority"></a>**核心** · [服务器权威](../techniques/authority.md)　服务器裁定移动合法性、弹药与命中。
+- <a id="tech-prediction"></a>**核心** · [移动预测与校正](../techniques/prediction.md)　本地移动预测并在确认后重演输入。
+- <a id="tech-physics"></a>**核心** · [碰撞与物理](../techniques/physics.md)　射线与历史碰撞体用于即时命中查询。
+- <a id="tech-sessions"></a>**核心** · [房间与对局生命周期](../techniques/sessions.md)　房间锁定开局、重生与赛果提交阶段。
+- <a id="tech-interest"></a>**按需** · [兴趣管理与视野过滤](../techniques/interest.md)　地图有隐蔽区域时按可见性限制对象数据。
+- <a id="tech-state-sync"></a>**核心** · [状态同步与快照复制](../techniques/state-sync.md)　权威位置与命中结果按快照或字段复制下发。
 
 ### 可选框架
 

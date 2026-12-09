@@ -95,13 +95,13 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [技能与状态效果](../techniques/effects.md)　英雄技能共享冷却、标签、叠层和持续效果。
-- **核心** · [服务器权威](../techniques/authority.md)　服务器统一裁定技能消耗、伤害与死亡。
-- **核心** · [兴趣管理与视野过滤](../techniques/interest.md)　战争迷雾要求按阵营和视野过滤复制。
-- **核心** · [AI 与寻路](../techniques/navigation.md)　兵线与追击依赖地图路径。
-- **核心** · [房间与对局生命周期](../techniques/sessions.md)　管理选人、开战、结束和重连。
-- **按需** · [移动预测与校正](../techniques/prediction.md)　本地移动延迟影响操作时加入预测与校正。
-- **核心** · [状态同步与快照复制](../techniques/state-sync.md)　服务器按队伍发送权威世界的可见部分。
+- <a id="tech-effects"></a>**核心** · [技能与状态效果](../techniques/effects.md)　英雄技能共享冷却、标签、叠层和持续效果。
+- <a id="tech-authority"></a>**核心** · [服务器权威](../techniques/authority.md)　服务器统一裁定技能消耗、伤害与死亡。
+- <a id="tech-interest"></a>**核心** · [兴趣管理与视野过滤](../techniques/interest.md)　战争迷雾要求按阵营和视野过滤复制。
+- <a id="tech-navigation"></a>**核心** · [AI 与寻路](../techniques/navigation.md)　兵线与追击依赖地图路径。
+- <a id="tech-sessions"></a>**核心** · [房间与对局生命周期](../techniques/sessions.md)　管理选人、开战、结束和重连。
+- <a id="tech-prediction"></a>**按需** · [移动预测与校正](../techniques/prediction.md)　本地移动延迟影响操作时加入预测与校正。
+- <a id="tech-state-sync"></a>**核心** · [状态同步与快照复制](../techniques/state-sync.md)　服务器按队伍发送权威世界的可见部分。
 
 ### 可选框架
 

@@ -90,12 +90,12 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [角色运动与动作状态机](../techniques/motion.md)　本地对战就需要定义招式、硬直和取消窗口。
-- **核心** · [碰撞与物理](../techniques/physics.md)　逻辑帧中的判定框与受击框决定命中。
-- **核心** · [模拟时钟与离线推进](../techniques/time.md)　独立逻辑帧保持招式时序。
-- **核心** · [动画与战斗表现](../techniques/animation.md)　表现层读取战斗状态及命中编号。
-- **按需** · [确定性回滚](../techniques/rollback.md)　加入在线对战并希望立即响应输入时保存历史并回滚。
-- **按需** · [帧同步（确定性锁步）](../techniques/lockstep.md)　选择输入同步时固定逻辑帧；在线预测可再组合回滚。
+- <a id="tech-motion"></a>**核心** · [角色运动与动作状态机](../techniques/motion.md)　本地对战就需要定义招式、硬直和取消窗口。
+- <a id="tech-physics"></a>**核心** · [碰撞与物理](../techniques/physics.md)　逻辑帧中的判定框与受击框决定命中。
+- <a id="tech-time"></a>**核心** · [模拟时钟与离线推进](../techniques/time.md)　独立逻辑帧保持招式时序。
+- <a id="tech-animation"></a>**核心** · [动画与战斗表现](../techniques/animation.md)　表现层读取战斗状态及命中编号。
+- <a id="tech-rollback"></a>**按需** · [确定性回滚](../techniques/rollback.md)　加入在线对战并希望立即响应输入时保存历史并回滚。
+- <a id="tech-lockstep"></a>**按需** · [帧同步（确定性锁步）](../techniques/lockstep.md)　选择输入同步时固定逻辑帧；在线预测可再组合回滚。
 
 ### 可选框架
 

@@ -35,6 +35,7 @@ export function readCatalog(root = project) {
   const genres = pages('genres')
   const techniques = pages('techniques')
   const frameworks = pages('frameworks')
+  const features = pages('features')
   const frameworkIds = new Set(frameworks.map(f => f.id))
   for (const page of [...genres, ...techniques]) {
     const seen = new Set()
@@ -60,14 +61,29 @@ export function readCatalog(root = project) {
         new Set(focus).size !== focus.length || !focus.every(key => dimensions.some(d => d.key === key))) {
       fail(genre.id + ' 需要一至两个不同的有效优先判断')
     }
+    const flags = new Set()
+    if (genre.conditions !== undefined) {
+      if (!Array.isArray(genre.conditions) || !genre.conditions.length || typeof genre.baseline !== 'string' || !genre.baseline.trim()) fail(genre.id + ' 缺少玩法条件或基础玩法')
+      for (const condition of genre.conditions) {
+        if (typeof condition.id !== 'string' || !/^[a-z][a-z0-9-]*$/.test(condition.id) || flags.has(condition.id) ||
+          ![condition.label, condition.on, condition.off].every(x => typeof x === 'string' && x.trim())) fail(genre.id + ' 玩法条件无效')
+        flags.add(condition.id)
+      }
+    }
+    const usedFlags = new Set()
     const used = new Set()
     for (const ref of genre.tech) {
       if (!byId.has(ref.id)) fail(genre.id + ' 引用了未知技术: ' + ref.id)
       if (used.has(ref.id) || !['core','conditional'].includes(ref.level) || typeof ref.reason !== 'string' || !ref.reason.trim()) fail(genre.id + ' 技术声明无效: ' + ref.id)
+      if (ref.when !== undefined || ref.activeReason !== undefined) {
+        if (!flags.has(ref.when) || ref.level !== 'conditional' || typeof ref.activeReason !== 'string' || !ref.activeReason.trim()) fail(genre.id + ' 技术触发条件无效: ' + ref.id)
+        usedFlags.add(ref.when)
+      }
       used.add(ref.id)
     }
+    if (usedFlags.size !== flags.size) fail(genre.id + ' 玩法条件缺少关联技术')
   }
-  return { genres, techniques, frameworks, dimensions }
+  return { genres, techniques, frameworks, features, dimensions }
 }
 
 function generated(file, lines, write, marker = 'map') {
@@ -82,7 +98,7 @@ function generated(file, lines, write, marker = 'map') {
 
 export function syncCatalog(root, write) {
   const catalog = readCatalog(root)
-  const { genres, techniques, frameworks } = catalog
+  const { genres, techniques, frameworks, features } = catalog
   const byId = new Map(techniques.map(t => [t.id,t]))
   const frameworkById = new Map(frameworks.map(f => [f.id,f]))
   const frameworkLines = page => (page.frameworks ?? []).map(ref =>
@@ -91,8 +107,15 @@ export function syncCatalog(root, write) {
     ? [...lines,'','### 可选框架','',...frameworkLines(page)] : lines
   const label = level => level === 'core' ? '核心' : '按需'
   for (const g of genres) {
-    const lines = g.tech.map(r => '- **' + label(r.level) + '** · [' + byId.get(r.id).title + '](../techniques/' + r.id + '.md)　' + r.reason)
+    const lines = g.tech.map(r => {
+      const trigger = g.conditions?.find(c => c.id === r.when)
+      const enabled = trigger ? ' 启用“' + trigger.label + '”时成为核心。' + r.activeReason : ''
+      return '- <a id="tech-' + r.id + '"></a>**' + label(r.level) + '** · [' + byId.get(r.id).title + '](../techniques/' + r.id + '.md)　' + r.reason + enabled
+    })
     const file = path.join(root,'docs/genres',g.id+'.md')
+    if (g.conditions) {
+      generated(file, ['## 根据玩法条件选技术', '', g.baseline, '', ...g.conditions.map(c => '- **' + c.label + '**　' + c.off + ' 开启后，' + c.on)], write, 'conditions')
+    }
     const decisions = dimensions.map(({key,question}) => {
       const {text,topic} = g.dimensions[key]
       return '- <a id="decision-'+key+'"></a>**'+question+'** '+text+' ['+byId.get(topic).title+'](../techniques/'+topic+'.md)'
@@ -112,7 +135,7 @@ export function syncCatalog(root, write) {
     generated(file,appendFrameworks(g,lines),write)
   }
   for (const t of techniques) {
-    const lines = genres.flatMap(g => g.tech.filter(r => r.id === t.id).map(r => '- ['+g.title+'](../genres/'+g.id+'.md) · '+label(r.level)+'　'+r.reason))
+    const lines = genres.flatMap(g => g.tech.filter(r => r.id === t.id).map(r => '- ['+g.title+'](../genres/'+g.id+'.md) · '+label(r.level)+'　'+(r.activeReason ?? r.reason)))
     generated(path.join(root,'docs/techniques',t.id+'.md'),appendFrameworks(t,lines.length ? lines : ['此专题可独立阅读。']),write)
   }
   for (const f of frameworks) {
@@ -126,7 +149,7 @@ export function syncCatalog(root, write) {
     generated(path.join(root,'docs/frameworks',f.id+'.md'),lines.length ? lines : ['此框架可独立阅读。'],write)
   }
   const list = (folder,items) => items.map(x => '- ['+x.title+'](docs/'+folder+'/'+x.id+'.md)　'+x.summary)
-  generated(path.join(root,'README.md'),['## 游戏类型','',...genres.map(g => '- [' + g.starter.intent + '](docs/genres/' + g.id + '.md) · ' + g.title),'','## 共用技术','',...list('techniques',techniques),'','## 框架索引','',...list('frameworks',frameworks)],write)
+  generated(path.join(root,'README.md'),['## 按功能找','',...list('features',features),'','## 游戏类型','',...genres.map(g => '- [' + g.starter.intent + '](docs/genres/' + g.id + '.md) · ' + g.title),'','## 共用技术','',...list('techniques',techniques),'','## 框架索引','',...list('frameworks',frameworks)],write)
   return catalog
 }
 

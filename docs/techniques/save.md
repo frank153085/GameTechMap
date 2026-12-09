@@ -38,7 +38,7 @@ frameworks:
 - [平台跳跃](../genres/platformer.md) · 按需　设置中途复活点时保存检查点和已取物品。
 - [Roguelike](../genres/roguelike.md) · 核心　分开保存本局进度和跨局解锁。
 - [模拟经营](../genres/management.md) · 核心　存储库存、预留和在制任务的同一时点。
-- [塔防](../genres/tower-defense.md) · 按需　支持波次间续玩时保存塔位与剩余资源。
+- [塔防](../genres/tower-defense.md) · 按需　波末保存塔位、各玩家金币、基地生命和下一波编号，恢复时不重复发奖。
 - [小队合作 PvE](../genres/coop.md) · 按需　跨局保留战利品时记录结算与检查点。
 - [竞速](../genres/racing.md) · 按需　需要幽灵车挑战时按赛道版本保存轨迹。
 - [生存沙盒](../genres/survival.md) · 核心　用稳定 ID 保存采集、建造和容器的变更。

@@ -97,13 +97,13 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [服务器权威](../techniques/authority.md)　房主负责 AI、战利品与交互裁定。
-- **核心** · [房间与对局生命周期](../techniques/sessions.md)　副本承担加入、断开与结算阶段。
-- **核心** · [AI 与寻路](../techniques/navigation.md)　怪物在房主模拟中选目标和追击。
-- **按需** · [技能与状态效果](../techniques/effects.md)　有多来源增益时按实例维护层数。
-- **按需** · [存档与恢复](../techniques/save.md)　跨局保留战利品时记录结算与检查点。
-- **按需** · [移动预测与校正](../techniques/prediction.md)　需要立即响应的本地移动时加入输入预测。
-- **核心** · [状态同步与快照复制](../techniques/state-sync.md)　房主发当前实体状态，迟加入先拿完整基线。
+- <a id="tech-authority"></a>**核心** · [服务器权威](../techniques/authority.md)　房主负责 AI、战利品与交互裁定。
+- <a id="tech-sessions"></a>**核心** · [房间与对局生命周期](../techniques/sessions.md)　副本承担加入、断开与结算阶段。
+- <a id="tech-navigation"></a>**核心** · [AI 与寻路](../techniques/navigation.md)　怪物在房主模拟中选目标和追击。
+- <a id="tech-effects"></a>**按需** · [技能与状态效果](../techniques/effects.md)　有多来源增益时按实例维护层数。
+- <a id="tech-save"></a>**按需** · [存档与恢复](../techniques/save.md)　跨局保留战利品时记录结算与检查点。
+- <a id="tech-prediction"></a>**按需** · [移动预测与校正](../techniques/prediction.md)　需要立即响应的本地移动时加入输入预测。
+- <a id="tech-state-sync"></a>**核心** · [状态同步与快照复制](../techniques/state-sync.md)　房主发当前实体状态，迟加入先拿完整基线。
 
 ### 可选框架
 

@@ -100,14 +100,14 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [服务器权威](../techniques/authority.md)　地图进程拥有角色当前位置与即时战斗。
-- **核心** · [兴趣管理与视野过滤](../techniques/interest.md)　仅向接收者复制其关注范围内的实体。
-- **核心** · [房间与对局生命周期](../techniques/sessions.md)　会话管理角色在城镇、副本间的移交。
-- **核心** · [事务与幂等结算](../techniques/transactions.md)　背包交换与货币变动必须只提交一次。
-- **核心** · [存档与恢复](../techniques/save.md)　角色和装备需要跨会话保存。
-- **核心** · [技能与状态效果](../techniques/effects.md)　角色职业和装备提供持续能力。
-- **按需** · [世界分块与流式加载](../techniques/streaming.md)　无缝地图要求预取相邻场景和资源。
-- **核心** · [状态同步与快照复制](../techniques/state-sync.md)　地图服向玩家复制关注范围内的状态与重连基线。
+- <a id="tech-authority"></a>**核心** · [服务器权威](../techniques/authority.md)　地图进程拥有角色当前位置与即时战斗。
+- <a id="tech-interest"></a>**核心** · [兴趣管理与视野过滤](../techniques/interest.md)　仅向接收者复制其关注范围内的实体。
+- <a id="tech-sessions"></a>**核心** · [房间与对局生命周期](../techniques/sessions.md)　会话管理角色在城镇、副本间的移交。
+- <a id="tech-transactions"></a>**核心** · [事务与幂等结算](../techniques/transactions.md)　背包交换与货币变动必须只提交一次。
+- <a id="tech-save"></a>**核心** · [存档与恢复](../techniques/save.md)　角色和装备需要跨会话保存。
+- <a id="tech-effects"></a>**核心** · [技能与状态效果](../techniques/effects.md)　角色职业和装备提供持续能力。
+- <a id="tech-streaming"></a>**按需** · [世界分块与流式加载](../techniques/streaming.md)　无缝地图要求预取相邻场景和资源。
+- <a id="tech-state-sync"></a>**核心** · [状态同步与快照复制](../techniques/state-sync.md)　地图服向玩家复制关注范围内的状态与重连基线。
 
 ### 可选框架
 

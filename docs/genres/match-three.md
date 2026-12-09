@@ -84,10 +84,10 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [内容配置](../techniques/content.md)　棋子、障碍、目标步数与数值由关卡配置给出。
-- **核心** · [回合与事件队列](../techniques/turns.md)　一步中的连锁按阶段入队，明确何时再次接受操作。
-- **按需** · [程序化生成](../techniques/generation.md)　需要每日相同题面时固定种子并验证有解。
-- **按需** · [存档与恢复](../techniques/save.md)　支持中断续玩时保存稳定盘面、步数与随机数状态。
+- <a id="tech-content"></a>**核心** · [内容配置](../techniques/content.md)　棋子、障碍、目标步数与数值由关卡配置给出。
+- <a id="tech-turns"></a>**核心** · [回合与事件队列](../techniques/turns.md)　一步中的连锁按阶段入队，明确何时再次接受操作。
+- <a id="tech-generation"></a>**按需** · [程序化生成](../techniques/generation.md)　需要每日相同题面时固定种子并验证有解。
+- <a id="tech-save"></a>**按需** · [存档与恢复](../techniques/save.md)　支持中断续玩时保存稳定盘面、步数与随机数状态。
 
 ### 可选框架
 

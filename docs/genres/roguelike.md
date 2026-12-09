@@ -84,10 +84,10 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [程序化生成](../techniques/generation.md)　生成可达的房间图、奖励和敌人，并分离随机流。
-- **核心** · [技能与状态效果](../techniques/effects.md)　道具在本局组合、叠层或改变攻击的触发条件。
-- **核心** · [存档与恢复](../techniques/save.md)　分开保存本局进度和跨局解锁。
-- **按需** · [世界分块与流式加载](../techniques/streaming.md)　单层内容超出可驻留资源时分房间加载。
+- <a id="tech-generation"></a>**核心** · [程序化生成](../techniques/generation.md)　生成可达的房间图、奖励和敌人，并分离随机流。
+- <a id="tech-effects"></a>**核心** · [技能与状态效果](../techniques/effects.md)　道具在本局组合、叠层或改变攻击的触发条件。
+- <a id="tech-save"></a>**核心** · [存档与恢复](../techniques/save.md)　分开保存本局进度和跨局解锁。
+- <a id="tech-streaming"></a>**按需** · [世界分块与流式加载](../techniques/streaming.md)　单层内容超出可驻留资源时分房间加载。
 
 ### 可选框架
 

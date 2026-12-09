@@ -92,12 +92,12 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [角色运动与动作状态机](../techniques/motion.md)　定义前摇、有效、后摇与闪避取消窗口。
-- **核心** · [技能与状态效果](../techniques/effects.md)　处理消耗、持续伤害和叠层规则。
-- **核心** · [动画与战斗表现](../techniques/animation.md)　动画时间与有效判定窗口对齐。
-- **核心** · [碰撞与物理](../techniques/physics.md)　武器扫掠与受击体提供候选命中。
-- **按需** · [服务器权威](../techniques/authority.md)　加入协作战斗时由服务器裁定命中与消耗。
-- **按需** · [资源与配置更新](../techniques/asset-updates.md)　允许客户端独立下载新武器和图标时配套发布资源与配置。
+- <a id="tech-motion"></a>**核心** · [角色运动与动作状态机](../techniques/motion.md)　定义前摇、有效、后摇与闪避取消窗口。
+- <a id="tech-effects"></a>**核心** · [技能与状态效果](../techniques/effects.md)　处理消耗、持续伤害和叠层规则。
+- <a id="tech-animation"></a>**核心** · [动画与战斗表现](../techniques/animation.md)　动画时间与有效判定窗口对齐。
+- <a id="tech-physics"></a>**核心** · [碰撞与物理](../techniques/physics.md)　武器扫掠与受击体提供候选命中。
+- <a id="tech-authority"></a>**按需** · [服务器权威](../techniques/authority.md)　加入协作战斗时由服务器裁定命中与消耗。
+- <a id="tech-asset-updates"></a>**按需** · [资源与配置更新](../techniques/asset-updates.md)　允许客户端独立下载新武器和图标时配套发布资源与配置。
 
 ### 可选框架
 

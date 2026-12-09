@@ -93,13 +93,13 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [AI 与寻路](../techniques/navigation.md)　地形连通性和局部避让决定编队能否到达。
-- **核心** · [批量模拟](../techniques/batch.md)　同类单位分批处理移动与索敌。
-- **核心** · [帧同步（确定性锁步）](../techniques/lockstep.md)　在此联网方案中交换命令并保持各端确定。
-- **核心** · [内容配置](../techniques/content.md)　单位和科技树配置需随回放版本固定。
-- **按需** · [实例化绘制与远近细节](../techniques/rendering.md)　大量重复单位导致绘制提交过高时做实例化。
-- **按需** · [房间与对局生命周期](../techniques/sessions.md)　有在线匹配和掉线处理时管理对局阶段。
-- **按需** · [状态同步与快照复制](../techniques/state-sync.md)　当跨端确定性或隐藏信息成为约束时，可改评按视野复制的权威路线。
+- <a id="tech-navigation"></a>**核心** · [AI 与寻路](../techniques/navigation.md)　地形连通性和局部避让决定编队能否到达。
+- <a id="tech-batch"></a>**核心** · [批量模拟](../techniques/batch.md)　同类单位分批处理移动与索敌。
+- <a id="tech-lockstep"></a>**核心** · [帧同步（确定性锁步）](../techniques/lockstep.md)　在此联网方案中交换命令并保持各端确定。
+- <a id="tech-content"></a>**核心** · [内容配置](../techniques/content.md)　单位和科技树配置需随回放版本固定。
+- <a id="tech-rendering"></a>**按需** · [实例化绘制与远近细节](../techniques/rendering.md)　大量重复单位导致绘制提交过高时做实例化。
+- <a id="tech-sessions"></a>**按需** · [房间与对局生命周期](../techniques/sessions.md)　有在线匹配和掉线处理时管理对局阶段。
+- <a id="tech-state-sync"></a>**按需** · [状态同步与快照复制](../techniques/state-sync.md)　当跨端确定性或隐藏信息成为约束时，可改评按视野复制的权威路线。
 
 ### 可选框架
 

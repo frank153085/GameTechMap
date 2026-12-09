@@ -40,3 +40,9 @@ frameworks:
 ## 预览与发布
 
 `npm run dev` 启动开发预览；`npm run build` 输出静态文件到 `docs/.vitepress/dist`，`npm run preview` 预览成品。页面使用项目路径 `/GameTechMap/`。首次发布在 GitHub 仓库的 Settings → Pages 选择 GitHub Actions。主分支与 Pull Request 都会执行测试和生产构建，主分支构建通过后发布网站。
+
+## 维护功能路线和矩阵条件
+
+在 `docs/features` 新增独立 Markdown 页面，填写稳定 ID、标题、摘要、分组、顺序及核对日期。用一个玩家动作串起至少两个既有专题，给出一次可观察的验收，并附上资料。同步后会进入首页功能入口、侧栏和 GitHub 目录。
+
+玩法可选填 `baseline` 与 `conditions`，参考塔防。每个条件有唯一 ID、标签和开关两种解释。受影响的技术用 `level: conditional`、`when`、`reason` 和 `activeReason` 指明何时成为核心。在想展示玩法条件的位置放置 `conditions:start` 与 `conditions:end` 的 HTML 注释。基础玩法、矩阵选中理由和文章均来自这些字段。普通技术继续仅填写级别和理由，矩阵通过稳定的 `tech-<id>` 锚点定位文章条目。

@@ -9,8 +9,8 @@ function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(),'game-tech-map-test-'))
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}))
   fs.mkdirSync(path.join(root,'docs'))
-  for (const folder of ['genres','techniques','frameworks','guides']) fs.cpSync(path.join(project,'docs',folder),path.join(root,'docs',folder),{recursive:true})
-  for (const file of ['README.md','docs/contributing.md']) fs.copyFileSync(path.join(project,file),path.join(root,file))
+  for (const folder of ['genres','techniques','frameworks','guides','features']) fs.cpSync(path.join(project,'docs',folder),path.join(root,'docs',folder),{recursive:true})
+  for (const file of ['README.md','docs/contributing.md','docs/index.md']) fs.copyFileSync(path.join(project,file),path.join(root,file))
   return root
 }
 
@@ -128,4 +128,36 @@ test('拒绝空入门目标、重复或不存在的优先问题，并发现未�
   assert.throws(() => syncCatalog(root, false), /索引需要更新/)
   syncCatalog(root, true)
   assert.match(fs.readFileSync(file, 'utf8'), /暂缓异步活动。[\n\r]+<!-- scope:end -->/)
+})
+
+test('每个矩阵标记有独立锚点，塔防开关的两种理由均进入正文', () => {
+  const {genres, features} = syncCatalog(project, false)
+  const featureIds = features.map(f => f.id)
+  for (const id of ['stack-effects','resume-progress','join-friends','ship-item','frame-time','player-feedback']) {
+    assert.ok(featureIds.includes(id))
+  }
+  for (const g of genres) {
+    const doc = fs.readFileSync(path.join(project, 'docs/genres', g.id + '.md'), 'utf8')
+    for (const r of g.tech) {
+      assert.equal(doc.split('id="tech-' + r.id + '"').length - 1, 1)
+      if (r.when) assert.ok(doc.slice(doc.indexOf('id="tech-' + r.id + '"')).split('\n')[0].includes(r.activeReason))
+    }
+  }
+  const tower = genres.find(g => g.id === 'tower-defense')
+  const triggers = Object.fromEntries(tower.tech.filter(r => r.when).map(r => [r.id, r.when]))
+  assert.deepEqual(triggers, {navigation:'reroute', save:'checkpoint', authority:'coop', 'state-sync':'coop'})
+})
+
+test('拒绝未知与重复的玩法条件，已修改的条件解释必须同步', t => {
+  const root = fixture(t)
+  const file = path.join(root, 'docs/genres/tower-defense.md')
+  const original = fs.readFileSync(file, 'utf8')
+  fs.writeFileSync(file, original.replace('when: reroute', 'when: missing'))
+  assert.throws(() => readCatalog(root), /触发条件/)
+  fs.writeFileSync(file, original.replace('  - id: checkpoint', '  - id: coop'))
+  assert.throws(() => readCatalog(root), /玩法条件无效/)
+  fs.writeFileSync(file, original.replace('  activeReason: 道路允许建塔后', '  activeReason: 如果开放道路建造'))
+  assert.throws(() => syncCatalog(root, false), /索引需要更新/)
+  syncCatalog(root, true)
+  checkLinks(root)
 })

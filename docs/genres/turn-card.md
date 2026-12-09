@@ -90,12 +90,12 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [回合与事件队列](../techniques/turns.md)　阶段驱动合法操作与连锁触发顺序。
-- **核心** · [技能与状态效果](../techniques/effects.md)　卡牌的持续效果按回合边界推进。
-- **核心** · [服务器权威](../techniques/authority.md)　房间校验出牌和扣费。
-- **核心** · [兴趣管理与视野过滤](../techniques/interest.md)　对手的私有手牌不进入公共快照。
-- **核心** · [房间与对局生命周期](../techniques/sessions.md)　掉线返回原对局并恢复行动权。
-- **按需** · [事务与幂等结算](../techniques/transactions.md)　发放跨局奖励时对同一对局结算去重。
+- <a id="tech-turns"></a>**核心** · [回合与事件队列](../techniques/turns.md)　阶段驱动合法操作与连锁触发顺序。
+- <a id="tech-effects"></a>**核心** · [技能与状态效果](../techniques/effects.md)　卡牌的持续效果按回合边界推进。
+- <a id="tech-authority"></a>**核心** · [服务器权威](../techniques/authority.md)　房间校验出牌和扣费。
+- <a id="tech-interest"></a>**核心** · [兴趣管理与视野过滤](../techniques/interest.md)　对手的私有手牌不进入公共快照。
+- <a id="tech-sessions"></a>**核心** · [房间与对局生命周期](../techniques/sessions.md)　掉线返回原对局并恢复行动权。
+- <a id="tech-transactions"></a>**按需** · [事务与幂等结算](../techniques/transactions.md)　发放跨局奖励时对同一对局结算去重。
 
 ### 可选框架
 
@@ -108,6 +108,8 @@ flowchart LR
 - **Unity**　界面驱动的移动端示例首选 Unity UI 与独立的规则模型。牌面动画消费房间发来的结算记录。
 - **Unreal**　牌桌三维演出较重时可选 Unreal UMG 和场景表现，由独立房间处理游戏指令。
 - **框架边界**　Nakama 可运行权威房间，boardgame.io 提供回合和阶段模型。两者是备选服务路线；卡牌目标、递归触发和隐私投影由项目定义。
+
+如果卡牌会升级场上的塔，可以从出牌一直追到敌人身上的效果与旧档恢复。[用一张牌延长冰塔减速](../features/stack-effects.md)
 
 ## 难点验证
 

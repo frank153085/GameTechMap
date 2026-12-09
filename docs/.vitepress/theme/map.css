@@ -22,7 +22,6 @@
 .tech-matrix th:first-child { text-align:left; padding-inline:14px; position:sticky; left:0; background:var(--vp-c-bg); min-width:118px; }
 .tech-matrix thead th:first-child { background:var(--vp-c-bg-soft); }
 .tech-matrix tbody th { font-weight:540; }
-.tech-matrix td a { display:inline-flex; align-items:center; justify-content:center; min-width:32px; min-height:26px; }
 .tech-matrix tr:hover td { background:var(--vp-c-bg-soft); }
 .tech-matrix .empty-mark { color:var(--vp-c-text-3); }
 .map-topic { padding:22px 0; }
@@ -69,3 +68,21 @@
 }
 .matrix-context { color:var(--vp-c-text-2); font-size:14px; margin-bottom:10px; }
 .vp-doc a[id^="decision-"] { scroll-margin-top:calc(var(--vp-nav-height) + 48px); }
+.starter-groups li .feature-entry { flex-direction:column; gap:4px; }
+.starter-groups .feature-entry small { font-size:14px; }
+.condition-box { padding:12px 16px 16px; margin:6px 0 16px; border:1px solid var(--vp-c-divider); border-radius:8px; }
+.condition-box legend { font-weight:650; padding-inline:5px; }
+.condition-box p,.condition-results { font-size:14px; }
+.condition-toggles { display:flex; flex-wrap:wrap; gap:4px 18px; margin-block:8px; }
+.condition-toggles label { display:inline-flex; align-items:center; gap:7px; min-height:40px; cursor:pointer; }
+.condition-toggles input { appearance:auto; accent-color:var(--vp-c-brand-1); width:17px; height:17px; }
+.condition-results { list-style:disc; padding-inline-start:20px; margin-bottom:8px; }
+.condition-box a,.matrix-detail a { color:var(--vp-c-brand-1); }
+.tech-matrix td button { min-width:40px; min-height:40px; }
+.matrix-detail { position:fixed; inset:0; margin:auto; width:min(420px,calc(100% - 32px)); padding:22px; border:1px solid var(--vp-c-divider); border-radius:10px; background:var(--vp-c-bg); color:var(--vp-c-text-1); }
+.matrix-detail::backdrop { background:rgb(0 0 0 / 45%); }
+.matrix-detail h2 { font-size:20px; font-weight:600; }
+.detail-level { color:var(--vp-c-text-2); font-size:14px; margin:6px 0; }
+.detail-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px; }
+.detail-actions button { border:1px solid var(--vp-c-divider); border-radius:5px; padding:6px 12px; }
+.vp-doc a[id^="tech-"] { scroll-margin-top:calc(var(--vp-nav-height) + 48px); }

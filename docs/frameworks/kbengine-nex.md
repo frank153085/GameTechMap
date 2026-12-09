@@ -23,6 +23,8 @@ checked: '2026-12-09'
 - **其他玩家看见角色。** CellApp 的 Witness 维护观察范围，并处理实体进入、离开视野。经过买家身旁的人可以看到外观变化，装备价格和背包明细则要按业务权限发送。[Witness 接口](https://github.com/KBEngineLab/KBEngine-Nex/blob/e64d1a277d04d5fc61e4e700abf4356abb1f4bf7/kbe/src/server/cellapp/witness.h) · [兴趣管理与视野过滤](../techniques/interest.md)
 - **买家带着装备下线。** 引擎提供实体写库与完成回调，DBMgr 处理实体读写。一次交易涉及买家余额、卖家余额和物品归属，项目仍要把它们作为一笔业务处理，为重试保存可查询的成交结果。[Base 写库接口](https://github.com/KBEngineLab/KBEngine-Nex/blob/e64d1a277d04d5fc61e4e700abf4356abb1f4bf7/kbe/src/server/baseapp/entity.h) · [DBMgr 接口](https://github.com/KBEngineLab/KBEngine-Nex/blob/e64d1a277d04d5fc61e4e700abf4356abb1f4bf7/kbe/src/server/dbmgr/dbmgr.h) · [事务与幂等结算](../techniques/transactions.md)
 
+若项目还有独立副本，城镇模拟和副本进程分配可分别评估。[比较常驻世界、匹配与进程分配](../guides/framework-choices.md#不同工作如何配合)
+
 ## 原型验收
 
 1. **观察范围。** 让第三名玩家走近交易双方、走远，再返回。记录他接收的实体和字段。回来能看见买家当前穿戴的装备，离开后停止收到对方的位置更新，全程只向交易双方发私有交易详情。

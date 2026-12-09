@@ -90,12 +90,12 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [碰撞与物理](../techniques/physics.md)　轮胎接触、悬挂与车身姿态决定手感。
-- **核心** · [模拟时钟与离线推进](../techniques/time.md)　固定步长推进动力学。
-- **核心** · [服务器权威](../techniques/authority.md)　服务器确认检查点顺序与成绩。
-- **核心** · [移动预测与校正](../techniques/prediction.md)　本车先执行驾驶输入，权威更新触发纠偏。
-- **按需** · [存档与恢复](../techniques/save.md)　需要幽灵车挑战时按赛道版本保存轨迹。
-- **核心** · [状态同步与快照复制](../techniques/state-sync.md)　服务器回传赛段和车辆状态；本车校正与对手插值分别处理。
+- <a id="tech-physics"></a>**核心** · [碰撞与物理](../techniques/physics.md)　轮胎接触、悬挂与车身姿态决定手感。
+- <a id="tech-time"></a>**核心** · [模拟时钟与离线推进](../techniques/time.md)　固定步长推进动力学。
+- <a id="tech-authority"></a>**核心** · [服务器权威](../techniques/authority.md)　服务器确认检查点顺序与成绩。
+- <a id="tech-prediction"></a>**核心** · [移动预测与校正](../techniques/prediction.md)　本车先执行驾驶输入，权威更新触发纠偏。
+- <a id="tech-save"></a>**按需** · [存档与恢复](../techniques/save.md)　需要幽灵车挑战时按赛道版本保存轨迹。
+- <a id="tech-state-sync"></a>**核心** · [状态同步与快照复制](../techniques/state-sync.md)　服务器回传赛段和车辆状态；本车校正与对手插值分别处理。
 
 ### 可选框架
 

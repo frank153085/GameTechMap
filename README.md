@@ -6,6 +6,8 @@
 
 **核心**表示示例玩法成立所需的能力。**按需**条目给出触发条件，例如加入在线对局、支持中途读档或扩大地图。每篇指南列出项目假设、验证步骤和技术资料。
 
+[在网页矩阵组合塔防条件](https://frank153085.github.io/GameTechMap/?view=matrix) · [试试固定路线双人塔防的选型题](docs/genres/tower-defense.md#用自己的方案验收) · [比较候选框架与可组合的职责](docs/guides/framework-choices.md)
+
 ## 选型对照
 
 - [帧同步和状态同步怎么选](docs/guides/sync-models.md) · 同一条迟到的减速指令，两种不同的结算过程。
@@ -17,6 +19,15 @@
 使用 Node.js 22 或更新版本。运行 `npm ci` 安装锁定的依赖，`npm run dev` 启动本地地图。运行 `npm run sync` 更新目录和双向链接，`npm test` 执行回归测试，`npm run build` 校验并输出静态站。新增条目见[维护指南](docs/contributing.md)。
 
 <!-- map:start -->
+
+## 按功能找
+
+- [抽一张牌，让冰塔减速更久](docs/features/stack-effects.md)　用卡牌升级冰塔，串起出牌顺序、效果叠加和旧档恢复。
+- [退出游戏，下次从这里接着玩](docs/features/resume-progress.md)　先选择恢复时刻，再决定哪些状态必须一起保存。
+- [让好友中途加入正在进行的游戏](docs/features/join-friends.md)　把允许入场、发送当前世界和播放新事件分开验证。
+- [上线后给玩家加一件新道具](docs/features/ship-item.md)　沿着物品定义、资源下载和旧存档找回三个环节检查一次发布。
+- [游戏卡了，我先看哪里？](docs/features/frame-time.md)　用同一波敌人分别改变显示与索敌，找到下一次该量什么。
+- [按键之后，玩家怎么知道发生了什么？](docs/features/player-feedback.md)　让预览、等待和拒绝原因分别可见，兼顾静音与辨色困难的玩家。
 
 ## 游戏类型
 

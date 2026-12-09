@@ -89,11 +89,11 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [内容配置](../techniques/content.md)　配方定义输入、输出、时长和库存单位。
-- **核心** · [模拟时钟与离线推进](../techniques/time.md)　统一处理暂停、倍速与到期任务。
-- **核心** · [存档与恢复](../techniques/save.md)　存储库存、预留和在制任务的同一时点。
-- **按需** · [批量模拟](../techniques/batch.md)　逐建筑更新成为瓶颈时按任务到期时间或区域成批调度。
-- **按需** · [事务与幂等结算](../techniques/transactions.md)　在线市场需要将扣款和交付作为一次结算。
+- <a id="tech-content"></a>**核心** · [内容配置](../techniques/content.md)　配方定义输入、输出、时长和库存单位。
+- <a id="tech-time"></a>**核心** · [模拟时钟与离线推进](../techniques/time.md)　统一处理暂停、倍速与到期任务。
+- <a id="tech-save"></a>**核心** · [存档与恢复](../techniques/save.md)　存储库存、预留和在制任务的同一时点。
+- <a id="tech-batch"></a>**按需** · [批量模拟](../techniques/batch.md)　逐建筑更新成为瓶颈时按任务到期时间或区域成批调度。
+- <a id="tech-transactions"></a>**按需** · [事务与幂等结算](../techniques/transactions.md)　在线市场需要将扣款和交付作为一次结算。
 
 ### 可选框架
 

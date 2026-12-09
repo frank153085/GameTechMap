@@ -94,12 +94,12 @@ flowchart LR
 
 <!-- map:start -->
 
-- **核心** · [模拟时钟与离线推进](../techniques/time.md)　用权威时间和速率生效区间计算离线收益。
-- **核心** · [内容配置](../techniques/content.md)　产出、上限和升级曲线由可版本化配置定义。
-- **核心** · [事务与幂等结算](../techniques/transactions.md)　领取请求去重，发奖与推进时间边界原子提交。
-- **核心** · [存档与恢复](../techniques/save.md)　保存账号余额和结算游标。
-- **按需** · [技能与状态效果](../techniques/effects.md)　有限时加速道具时把有效期切成独立计算区间。
-- **按需** · [资源与配置更新](../techniques/asset-updates.md)　在线发布活动道具时验证配置字段与资源清单能共同激活。
+- <a id="tech-time"></a>**核心** · [模拟时钟与离线推进](../techniques/time.md)　用权威时间和速率生效区间计算离线收益。
+- <a id="tech-content"></a>**核心** · [内容配置](../techniques/content.md)　产出、上限和升级曲线由可版本化配置定义。
+- <a id="tech-transactions"></a>**核心** · [事务与幂等结算](../techniques/transactions.md)　领取请求去重，发奖与推进时间边界原子提交。
+- <a id="tech-save"></a>**核心** · [存档与恢复](../techniques/save.md)　保存账号余额和结算游标。
+- <a id="tech-effects"></a>**按需** · [技能与状态效果](../techniques/effects.md)　有限时加速道具时把有效期切成独立计算区间。
+- <a id="tech-asset-updates"></a>**按需** · [资源与配置更新](../techniques/asset-updates.md)　在线发布活动道具时验证配置字段与资源清单能共同激活。
 
 ### 可选框架
 
