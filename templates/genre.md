@@ -3,6 +3,13 @@ id: example-genre
 title: 新玩法标题
 summary: 一句话写明玩家操作和首要技术问题。
 checked: '2026-12-09'
+starter:
+  group: 解题与规划
+  intent: 把一块拼图放入正确的位置
+  focus: [feedback]
+  now: 写出支撑这个动作的最小功能和观察结果。
+  upgrade: 写明哪项新需求会改变技术选择。
+  later: 写明当前玩法可以推迟的具体系统。
 dimensions:
   feedback:
     text: 写出一次操作的即时反馈与确认边界。
@@ -24,9 +31,16 @@ tech:
 
 # 新玩法标题
 
-写明平台、模式和核心玩法约束。
+<!-- starter:start -->
+<!-- starter:end -->
+
+描述玩家第一次操作时看到什么、需要哪项功能，以及出错时的具体表现。
+
+改变一条规则，解释何时需要引擎功能或可选框架，哪部分仍由游戏决定。
 
 ## 玩法约束与架构选择
+
+写明下面这份架构图和技术依赖采用的平台、玩法变体与持久化假设。
 
 <!-- dimensions:start -->
 <!-- dimensions:end -->
@@ -58,6 +72,11 @@ flowchart LR
 ## 原型验收
 
 列出可玩切片、通过条件和延后工作。
+
+## 第一版怎么取舍
+
+<!-- scope:start -->
+<!-- scope:end -->
 
 ## 资料
 

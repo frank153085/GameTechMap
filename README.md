@@ -2,7 +2,7 @@
 
 [打开网页版技术地图](https://frank153085.github.io/GameTechMap/)
 
-从玩法找到核心系统、引擎选型和可以动手验证的原型。先选一个类型，看一次操作如何经过规则、模拟和表现；再沿技术链接比较它在其他玩法中的用法。
+第一次做游戏，可以从下方选一个想让玩家做的动作。每篇先讲支撑这个动作的功能和容易出错的地方，再看 Unity、Unreal 与可选框架能承担什么。想先弄清输入、规则、表现与存档的分工，可以读[第一次读技术地图](docs/guides/getting-started.md)。
 
 **核心**表示示例玩法成立所需的能力。**按需**条目给出触发条件，例如加入在线对局、支持中途读档或扩大地图。每篇指南列出项目假设、验证步骤和技术资料。
 
@@ -20,22 +20,22 @@
 
 ## 游戏类型
 
-- [三消／益智](docs/genres/match-three.md)　验证一次交换的连锁结算与动画是否始终一致。
-- [平台跳跃](docs/genres/platformer.md)　把输入缓冲、落地判定和平台运动做成可重复的动作手感。
-- [Roguelike](docs/genres/roguelike.md)　分开处理地图生成、本局道具组合和跨局解锁。
-- [动作 RPG](docs/genres/action-rpg.md)　将招式窗口、资源消耗与命中表现对齐。
-- [模拟经营](docs/genres/management.md)　让生产、库存和读档共享一条可核对的模拟时间线。
-- [塔防](docs/genres/tower-defense.md)　把寻路、索敌、命中和减速放进同一波次时间线。
-- [回合制卡牌](docs/genres/turn-card.md)　固定出牌顺序、连锁触发和各玩家能看到的信息。
-- [小队合作 PvE](docs/genres/coop.md)　统一怪物、掉落和中途加入时的世界状态。
-- [竞技射击](docs/genres/shooter.md)　在移动预测、服务器命中裁定和掩体体验之间取舍。
-- [竞速](docs/genres/racing.md)　验证车辆手感、检查点顺序和跨端纠偏。
-- [格斗](docs/genres/fighting.md)　先建立可逐帧验证的对战核心，在线模式再接入回滚。
-- [即时战略 RTS](docs/genres/rts.md)　用命令驱动单位，并验证寻路与生产能跨端重现。
-- [英雄对战 MOBA](docs/genres/moba.md)　让服务器技能裁定、兵线和战争迷雾共享一致的可见性。
-- [生存沙盒](docs/genres/survival.md)　分离按需加载的基础世界、玩家改动和网络可见区域。
-- [MMORPG](docs/genres/mmorpg.md)　区分地图进程中的即时状态与背包、交易的持久账本。
-- [放置养成](docs/genres/idle.md)　用可信时钟计算离线收益，让一次领取只入账一次。
+- [交换两颗棋子，触发连锁消除](docs/genres/match-three.md) · 三消／益智
+- [跳过沟壑，稳稳落在移动平台上](docs/genres/platformer.md) · 平台跳跃
+- [推开下一扇门，每局探索不同的地牢](docs/genres/roguelike.md) · Roguelike
+- [挥剑击中敌人，再翻滚躲开反击](docs/genres/action-rpg.md) · 动作 RPG
+- [让工厂把原料变成商品，关掉后再接着生产](docs/genres/management.md) · 模拟经营
+- [摆下炮塔，守住一条路](docs/genres/tower-defense.md) · 塔防
+- [打出一张牌，让几个效果依次生效](docs/genres/turn-card.md) · 回合制卡牌
+- [和朋友一起开宝箱，邀请第三个人中途加入](docs/genres/coop.md) · 小队合作 PvE
+- [按下射击立刻看到反馈，还能与对手核对命中](docs/genres/shooter.md) · 竞技射击
+- [跑完一圈，看看自己快在哪里](docs/genres/racing.md) · 竞速
+- [看准空当出拳，挡住对手的反击](docs/genres/fighting.md) · 格斗
+- [框选一队士兵，让他们一起穿过路口](docs/genres/rts.md) · 即时战略 RTS
+- [和队友守线，在草丛边抓住对手](docs/genres/moba.md) · 英雄对战 MOBA
+- [砍树盖一间屋，下次回来继续住](docs/genres/survival.md) · 生存沙盒
+- [进城交易，再带着同一件装备进入副本](docs/genres/mmorpg.md) · MMORPG
+- [睡一觉回来，领取这段时间积累的收益](docs/genres/idle.md) · 放置养成
 
 ## 共用技术
 

@@ -28,7 +28,10 @@ test('第 17 种玩法通过同一份元数据进入地图、README 和技术反
   const input = fs.readFileSync(path.join(dir,'tower-defense.md'),'utf8')
   fs.writeFileSync(path.join(dir,'new-mode.md'),input.replace('id: tower-defense','id: new-mode').replace('title: "塔防"','title: "新玩法"'))
   const {genres} = syncCatalog(root,true)
-  assert.ok(genres.find(g=>g.id==='new-mode').tech.some(r=>r.id==='effects'))
+  const added = genres.find(g=>g.id==='new-mode')
+  assert.ok(added.tech.some(r=>r.id==='effects'))
+  assert.equal(added.starter.intent, genres.find(g=>g.id==='tower-defense').starter.intent)
+  assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes('[' + added.starter.intent + '](docs/genres/new-mode.md)'))
   assert.match(fs.readFileSync(path.join(root,'README.md'),'utf8'),/genres\/new-mode\.md/)
   assert.match(fs.readFileSync(path.join(root,'docs/techniques/effects.md'),'utf8'),/genres\/new-mode\.md/)
   syncCatalog(root,false)
@@ -94,4 +97,35 @@ test('新增框架自动进入目录和两个方向的引用，陈旧内容及�
   assert.throws(()=>readCatalog(root),/重复 ID/)
   fs.unlinkSync(extra)
   assert.throws(()=>readCatalog(root),/未知框架/)
+})
+
+test('入门入口与各篇的优先问题及首版取舍一致', () => {
+  const {genres, dimensions} = syncCatalog(project, false)
+  for (const genre of genres) {
+    const page = fs.readFileSync(path.join(project, 'docs/genres', genre.id + '.md'), 'utf8')
+    const intro = page.split('<!-- starter:start -->')[1].split('<!-- starter:end -->')[0]
+    assert.ok(intro.includes('我想' + genre.starter.intent))
+    for (const key of genre.starter.focus) {
+      const label = dimensions.find(d => d.key === key).label
+      assert.ok(intro.includes('[' + label + '](#decision-' + key + ')'))
+    }
+    const summary = page.split('<!-- scope:start -->')[1].split('<!-- scope:end -->')[0]
+    for (const field of ['now', 'upgrade', 'later']) assert.ok(summary.includes(genre.starter[field]))
+  }
+})
+
+test('拒绝空入门目标、重复或不存在的优先问题，并发现未同步的取舍', t => {
+  const root = fixture(t)
+  const file = path.join(root, 'docs/genres/tower-defense.md')
+  const original = fs.readFileSync(file, 'utf8')
+  for (const value of ['[]', '[authority, authority]', '[budget]', '[simulation, authority, feedback]']) {
+    fs.writeFileSync(file, original.replace(/  focus: .+/, '  focus: ' + value))
+    assert.throws(() => readCatalog(root), /优先判断/)
+  }
+  fs.writeFileSync(file, original.replace(/  intent: .+/, '  intent: ""'))
+  assert.throws(() => readCatalog(root), /入门指引/)
+  fs.writeFileSync(file, original.replace(/  later: .+/, '  later: 暂缓异步活动。'))
+  assert.throws(() => syncCatalog(root, false), /索引需要更新/)
+  syncCatalog(root, true)
+  assert.match(fs.readFileSync(file, 'utf8'), /暂缓异步活动。[\n\r]+<!-- scope:end -->/)
 })

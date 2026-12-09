@@ -4,12 +4,13 @@ const { genres, techniques, frameworks } = readCatalog()
 const links = (kind, pages) => pages.map(p => ({ text: p.title, link: '/' + kind + '/' + p.id }))
 const topicGroups = [...new Set(techniques.map(t => t.group))]
 export default defineConfig({
-  lang: 'zh-CN', title: 'GameTechMap', description: '从玩法找到架构、技术选择与原型验证方法。',
+  lang: 'zh-CN', title: 'GameTechMap', description: '从玩家想做的动作，找到第一版需要的功能、技术难点，以及 Unity、Unreal 和框架的选择条件。',
   base: '/GameTechMap/', cleanUrls: false,
   themeConfig: {
     socialLinks: [{icon:'github', link:'https://github.com/frank153085/GameTechMap'}],
     siteTitle: 'GameTechMap', nav: [{ text: '技术地图', link: '/' }, {text:'维护指南', link:'/contributing'}],
-    sidebar: [{text:'选型对照',items:[{text:'帧同步与状态同步',link:'/guides/sync-models'},{text:'Unity 联机框架对照',link:'/guides/unity-networking'}]},
+    sidebar: [{text:'入门',items:[{text:'第一次读技术地图',link:'/guides/getting-started'}]},
+      {text:'选型对照',items:[{text:'帧同步与状态同步',link:'/guides/sync-models'},{text:'Unity 联机框架对照',link:'/guides/unity-networking'}]},
       { text: '游戏类型', collapsed: false, items: links('genres', genres) },
       {text:'框架索引',collapsed:true,items:links('frameworks',frameworks)},
       ...topicGroups.map(group => ({text:group, collapsed:true,items:links('techniques',techniques.filter(t=>t.group===group))}))],

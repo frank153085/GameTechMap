@@ -51,6 +51,15 @@ export function readCatalog(root = project) {
       const dimension = genre.dimensions?.[key]
       if (!dimension || typeof dimension.text !== 'string' || !dimension.text.trim() || !byId.has(dimension.topic)) fail(genre.id + ' 玩法判断或技术入口无效: ' + key)
     }
+    const starter = genre.starter
+    for (const key of ['group', 'intent', 'now', 'upgrade', 'later']) {
+      if (typeof starter?.[key] !== 'string' || !starter[key].trim()) fail(genre.id + ' 缺少入门指引: ' + key)
+    }
+    const focus = starter.focus
+    if (!Array.isArray(focus) || focus.length < 1 || focus.length > 2 ||
+        new Set(focus).size !== focus.length || !focus.every(key => dimensions.some(d => d.key === key))) {
+      fail(genre.id + ' 需要一至两个不同的有效优先判断')
+    }
     const used = new Set()
     for (const ref of genre.tech) {
       if (!byId.has(ref.id)) fail(genre.id + ' 引用了未知技术: ' + ref.id)
@@ -86,8 +95,19 @@ export function syncCatalog(root, write) {
     const file = path.join(root,'docs/genres',g.id+'.md')
     const decisions = dimensions.map(({key,question}) => {
       const {text,topic} = g.dimensions[key]
-      return '- **'+question+'** '+text+' ['+byId.get(topic).title+'](../techniques/'+topic+'.md)'
+      return '- <a id="decision-'+key+'"></a>**'+question+'** '+text+' ['+byId.get(topic).title+'](../techniques/'+topic+'.md)'
     })
+    const starter = g.starter
+    const questions = starter.focus.map(key => {
+      const dimension = dimensions.find(d => d.key === key)
+      return '[' + dimension.label + '](#decision-' + key + ')'
+    })
+    generated(file, ['## 我想' + starter.intent, '', '先想清楚' + questions.join('和') + '。也可以直接看[第一版怎么取舍](#第一版怎么取舍)。'], write, 'starter')
+    generated(file, [
+      '- **现在需要什么？** ' + starter.now,
+      '- **什么条件下再升级？** ' + starter.upgrade,
+      '- **可以暂缓什么？** ' + starter.later
+    ], write, 'scope')
     generated(file,decisions,write,'dimensions')
     generated(file,appendFrameworks(g,lines),write)
   }
@@ -106,7 +126,7 @@ export function syncCatalog(root, write) {
     generated(path.join(root,'docs/frameworks',f.id+'.md'),lines.length ? lines : ['此框架可独立阅读。'],write)
   }
   const list = (folder,items) => items.map(x => '- ['+x.title+'](docs/'+folder+'/'+x.id+'.md)　'+x.summary)
-  generated(path.join(root,'README.md'),['## 游戏类型','',...list('genres',genres),'','## 共用技术','',...list('techniques',techniques),'','## 框架索引','',...list('frameworks',frameworks)],write)
+  generated(path.join(root,'README.md'),['## 游戏类型','',...genres.map(g => '- [' + g.starter.intent + '](docs/genres/' + g.id + '.md) · ' + g.title),'','## 共用技术','',...list('techniques',techniques),'','## 框架索引','',...list('frameworks',frameworks)],write)
   return catalog
 }
 
