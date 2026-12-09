@@ -5,11 +5,18 @@ group: 联网与对局
 summary: "按接收者生成对象和字段的可见集合。"
 order: 17
 checked: '2026-12-09'
+frameworks:
+  - id: fishnet
+    reason: "按观察者控制哪些网络对象进入同步。"
+  - id: mirror
+    reason: "核验对象可见性与私有字段的发送范围。"
 ---
 
 # 兴趣管理与视野过滤
 
 按接收者生成对象和字段的可见集合。
+
+[快照基线和迟加入](state-sync.md)
 
 ## 何时采用
 
@@ -36,6 +43,11 @@ checked: '2026-12-09'
 - [英雄对战 MOBA](../genres/moba.md) · 核心　战争迷雾要求按阵营和视野过滤复制。
 - [生存沙盒](../genres/survival.md) · 按需　世界较大时按区域订阅发送附近变更。
 - [MMORPG](../genres/mmorpg.md) · 核心　仅向接收者复制其关注范围内的实体。
+
+### 可选框架
+
+- [FishNet](../frameworks/fishnet.md)　按观察者控制哪些网络对象进入同步。
+- [Mirror](../frameworks/mirror.md)　核验对象可见性与私有字段的发送范围。
 
 <!-- map:end -->
 

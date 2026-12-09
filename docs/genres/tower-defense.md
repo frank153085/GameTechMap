@@ -20,11 +20,40 @@ tech:
   - id: save
     level: conditional
     reason: "支持波次间续玩时保存塔位与剩余资源。"
+dimensions:
+  feedback:
+    text: "拖动时立即显示射程和占地；松手后先验证出口可达，再扣费并呈现新路线。"
+    topic: navigation
+  simulation:
+    text: "敌人位置、塔索敌、弹道命中与减速到期共享波次时间线。射程之外的敌人可跳过该塔的查询。"
+    topic: batch
+  authority:
+    text: "本地规则层裁定堵路、扣费与伤害；合作时由房主串行裁定队友对同一格的操作。"
+    topic: authority
+  persistence:
+    text: "波次间存塔位、金币和下一波。若允许波中续玩，还要存敌人进度、炮塔冷却和剩余效果。"
+    topic: save
+frameworks:
+  - id: recast
+    reason: "三维不规则路线可评估导航网格；格子封路仍由玩法校验。"
+  - id: luban
+    reason: "整理塔、波次和敌人之间的依赖。"
 ---
 
 # 塔防
 
 示例是允许玩家摆塔改变路径的俯视塔防。敌人可被减速，卖塔后行走路线需要更新。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 拖动时立即显示射程和占地；松手后先验证出口可达，再扣费并呈现新路线。 [AI 与寻路](../techniques/navigation.md)
+- **哪些对象必须一起模拟？** 敌人位置、塔索敌、弹道命中与减速到期共享波次时间线。射程之外的敌人可跳过该塔的查询。 [批量模拟](../techniques/batch.md)
+- **谁有权决定结果？** 本地规则层裁定堵路、扣费与伤害；合作时由房主串行裁定队友对同一格的操作。 [服务器权威](../techniques/authority.md)
+- **退出后哪些状态必须保留？** 波次间存塔位、金币和下一波。若允许波中续玩，还要存敌人进度、炮塔冷却和剩余效果。 [存档与恢复](../techniques/save.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -46,6 +75,11 @@ flowchart LR
 - **核心** · [内容配置](../techniques/content.md)　波次、射程和伤害共享配置。
 - **按需** · [批量模拟](../techniques/batch.md)　敌群密集且索敌耗时突出时分区并分批查询。
 - **按需** · [存档与恢复](../techniques/save.md)　支持波次间续玩时保存塔位与剩余资源。
+
+### 可选框架
+
+- [Recast / Detour](../frameworks/recast.md)　三维不规则路线可评估导航网格；格子封路仍由玩法校验。
+- [Luban](../frameworks/luban.md)　整理塔、波次和敌人之间的依赖。
 
 <!-- map:end -->
 

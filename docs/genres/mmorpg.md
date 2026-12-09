@@ -26,11 +26,43 @@ tech:
   - id: streaming
     level: conditional
     reason: "无缝地图要求预取相邻场景和资源。"
+  - id: state-sync
+    level: core
+    reason: 地图服向玩家复制关注范围内的状态与重连基线。
+dimensions:
+  feedback:
+    text: "移动可先响应，战斗数值等待地图服，交易成功要等待账本提交。三种反馈采用不同确认边界。"
+    topic: state-sync
+  simulation:
+    text: "地图进程推进同区角色和怪物，仅将关注范围内的实体发给各客户端。交易服务按交易参与方工作。"
+    topic: interest
+  authority:
+    text: "地图服写即时角色状态；跨图交接后目标进程取得写入权。持久服务裁定装备归属。"
+    topic: transactions
+  persistence:
+    text: "重连先恢复地图归属和当前位置；登出后保存角色、背包与交易流水，重复请求沿用原结果。"
+    topic: save
+frameworks:
+  - id: et
+    reason: "用跨地图移交验证客户端和 C# 服务端的消息边界。"
+  - id: agones
+    reason: "评估短生命周期副本的分配与退出。"
 ---
 
 # MMORPG
 
 示例是共享城镇加独立副本。角色可跨地图传送，交易双方可能在结算时掉线。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 移动可先响应，战斗数值等待地图服，交易成功要等待账本提交。三种反馈采用不同确认边界。 [状态同步与快照复制](../techniques/state-sync.md)
+- **哪些对象必须一起模拟？** 地图进程推进同区角色和怪物，仅将关注范围内的实体发给各客户端。交易服务按交易参与方工作。 [兴趣管理与视野过滤](../techniques/interest.md)
+- **谁有权决定结果？** 地图服写即时角色状态；跨图交接后目标进程取得写入权。持久服务裁定装备归属。 [事务与幂等结算](../techniques/transactions.md)
+- **退出后哪些状态必须保留？** 重连先恢复地图归属和当前位置；登出后保存角色、背包与交易流水，重复请求沿用原结果。 [存档与恢复](../techniques/save.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -54,6 +86,12 @@ flowchart LR
 - **核心** · [存档与恢复](../techniques/save.md)　角色和装备需要跨会话保存。
 - **核心** · [技能与状态效果](../techniques/effects.md)　角色职业和装备提供持续能力。
 - **按需** · [世界分块与流式加载](../techniques/streaming.md)　无缝地图要求预取相邻场景和资源。
+- **核心** · [状态同步与快照复制](../techniques/state-sync.md)　地图服向玩家复制关注范围内的状态与重连基线。
+
+### 可选框架
+
+- [ET](../frameworks/et.md)　用跨地图移交验证客户端和 C# 服务端的消息边界。
+- [Agones](../frameworks/agones.md)　评估短生命周期副本的分配与退出。
 
 <!-- map:end -->
 

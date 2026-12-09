@@ -20,11 +20,41 @@ tech:
   - id: rollback
     level: conditional
     reason: "加入在线对战并希望立即响应输入时保存历史并回滚。"
+  - id: lockstep
+    level: conditional
+    reason: "选择输入同步时固定逻辑帧；在线预测可再组合回滚。"
+dimensions:
+  feedback:
+    text: "按键应在招式允许的逻辑帧生效。远端输入迟到时可先预测；命中音效在重演时需要去重。"
+    topic: lockstep
+  simulation:
+    text: "两名角色、判定框、投射物、硬直和随机状态须共同推进；姿势渲染独立采样。"
+    topic: rollback
+  authority:
+    text: "输入同步方案由各端按同一帧序和规则计算伤害。若设置裁判服，则由其验证争议帧与赛果。"
+    topic: lockstep
+  persistence:
+    text: "在线纠错保留短期战斗快照与输入；赛后仅存规则版本、输入录像和结果。"
+    topic: rollback
+frameworks:
+  - id: ggpo
+    reason: "让延迟输入驱动战斗快照恢复与单帧重演。"
 ---
 
 # 格斗
 
 示例是双人横向格斗，以本地对战验证招式与输入。在加入在线玩法时，远端输入可能迟于当前逻辑帧。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 按键应在招式允许的逻辑帧生效。远端输入迟到时可先预测；命中音效在重演时需要去重。 [帧同步（确定性锁步）](../techniques/lockstep.md)
+- **哪些对象必须一起模拟？** 两名角色、判定框、投射物、硬直和随机状态须共同推进；姿势渲染独立采样。 [确定性回滚](../techniques/rollback.md)
+- **谁有权决定结果？** 输入同步方案由各端按同一帧序和规则计算伤害。若设置裁判服，则由其验证争议帧与赛果。 [帧同步（确定性锁步）](../techniques/lockstep.md)
+- **退出后哪些状态必须保留？** 在线纠错保留短期战斗快照与输入；赛后仅存规则版本、输入录像和结果。 [确定性回滚](../techniques/rollback.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -46,6 +76,11 @@ flowchart LR
 - **核心** · [模拟时钟与离线推进](../techniques/time.md)　独立逻辑帧保持招式时序。
 - **核心** · [动画与战斗表现](../techniques/animation.md)　表现层读取战斗状态及命中编号。
 - **按需** · [确定性回滚](../techniques/rollback.md)　加入在线对战并希望立即响应输入时保存历史并回滚。
+- **按需** · [帧同步（确定性锁步）](../techniques/lockstep.md)　选择输入同步时固定逻辑帧；在线预测可再组合回滚。
+
+### 可选框架
+
+- [GGPO](../frameworks/ggpo.md)　让延迟输入驱动战斗快照恢复与单帧重演。
 
 <!-- map:end -->
 
@@ -54,6 +89,10 @@ flowchart LR
 - **Unity**　二维判定框和轻量状态序列化为主时首选 Unity，以独立 C# 数值模拟驱动动画。避免让动画回调充当唯一判定时钟。
 - **Unreal**　采用三维动作资产时可选 Unreal，在可独立重演的 C++ 模拟外播放姿势与 Montage。
 - **框架边界**　GGPO 负责输入同步与回滚调度。接入者提供确定性推进、保存和恢复，并处理音效与特效去重。
+
+### 联机路线的取舍
+
+逐帧动作在单机也成立。在线先用固定输入验证跨端确定性，再比较等待输入和预测回滚的手感；若无法重演整场战斗，改评权威状态校正。首先录像注入迟到的防御输入。[同场景对照](../guides/sync-models.md) · [回滚](../techniques/rollback.md)
 
 ## 难点验证
 

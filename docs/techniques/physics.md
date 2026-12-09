@@ -5,6 +5,9 @@ group: 角色与模拟
 summary: "为移动、接触与命中选择空间查询和模拟步。"
 order: 6
 checked: '2026-12-09'
+frameworks:
+  - id: box2d
+    reason: "验证二维接触、刚体与形状查询。"
 ---
 
 # 碰撞与物理
@@ -36,6 +39,10 @@ checked: '2026-12-09'
 - [竞技射击](../genres/shooter.md) · 核心　射线与历史碰撞体用于即时命中查询。
 - [竞速](../genres/racing.md) · 核心　轮胎接触、悬挂与车身姿态决定手感。
 - [格斗](../genres/fighting.md) · 核心　逻辑帧中的判定框与受击框决定命中。
+
+### 可选框架
+
+- [Box2D](../frameworks/box2d.md)　验证二维接触、刚体与形状查询。
 
 <!-- map:end -->
 

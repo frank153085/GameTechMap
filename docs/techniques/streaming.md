@@ -5,11 +5,18 @@ group: 世界与性能
 summary: "控制哪些区块的画面、碰撞和玩法数据必须就绪。"
 order: 11
 checked: '2026-12-09'
+frameworks:
+  - id: unitask
+    reason: "区块卸载时取消该区域过时的加载等待。"
+  - id: yooasset
+    reason: "用资源包向流送器提供已安装的区块依赖。"
 ---
 
 # 世界分块与流式加载
 
 控制哪些区块的画面、碰撞和玩法数据必须就绪。
+
+[资源与配置更新：怎样把新版交付到设备](asset-updates.md)
 
 ## 何时采用
 
@@ -34,6 +41,11 @@ checked: '2026-12-09'
 - [Roguelike](../genres/roguelike.md) · 按需　单层内容超出可驻留资源时分房间加载。
 - [生存沙盒](../genres/survival.md) · 核心　按玩家位置预取地形、资源与碰撞。
 - [MMORPG](../genres/mmorpg.md) · 按需　无缝地图要求预取相邻场景和资源。
+
+### 可选框架
+
+- [UniTask](../frameworks/unitask.md)　区块卸载时取消该区域过时的加载等待。
+- [YooAsset](../frameworks/yooasset.md)　用资源包向流送器提供已安装的区块依赖。
 
 <!-- map:end -->
 

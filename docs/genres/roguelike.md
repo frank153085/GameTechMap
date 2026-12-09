@@ -17,11 +17,38 @@ tech:
   - id: streaming
     level: conditional
     reason: "单层内容超出可驻留资源时分房间加载。"
+dimensions:
+  feedback:
+    text: "拾取道具时立即显示反馈；下一次攻击读取已确定的道具组合，房间切换等待新房间可用。"
+    topic: effects
+  simulation:
+    text: "推进当前房间的战斗和奖励随机流。相邻房间可只保留种子与已发生的改动。"
+    topic: generation
+  authority:
+    text: "单机本局模型决定掉落和死亡，永久解锁在本局结算边界写入。"
+    topic: generation
+  persistence:
+    text: "续玩保留本局种子、随机进度和道具；死亡后只带走允许跨局继承的解锁。"
+    topic: save
+frameworks:
+  - id: luban
+    reason: "验证随机房间池和道具之间的配置引用。"
 ---
 
 # Roguelike
 
 示例是单机俯视地牢，每局用种子生成房间，角色死亡后结束本局，永久解锁可以带入下一局。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 拾取道具时立即显示反馈；下一次攻击读取已确定的道具组合，房间切换等待新房间可用。 [技能与状态效果](../techniques/effects.md)
+- **哪些对象必须一起模拟？** 推进当前房间的战斗和奖励随机流。相邻房间可只保留种子与已发生的改动。 [程序化生成](../techniques/generation.md)
+- **谁有权决定结果？** 单机本局模型决定掉落和死亡，永久解锁在本局结算边界写入。 [程序化生成](../techniques/generation.md)
+- **退出后哪些状态必须保留？** 续玩保留本局种子、随机进度和道具；死亡后只带走允许跨局继承的解锁。 [存档与恢复](../techniques/save.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -42,6 +69,10 @@ flowchart LR
 - **核心** · [技能与状态效果](../techniques/effects.md)　道具在本局组合、叠层或改变攻击的触发条件。
 - **核心** · [存档与恢复](../techniques/save.md)　分开保存本局进度和跨局解锁。
 - **按需** · [世界分块与流式加载](../techniques/streaming.md)　单层内容超出可驻留资源时分房间加载。
+
+### 可选框架
+
+- [Luban](../frameworks/luban.md)　验证随机房间池和道具之间的配置引用。
 
 <!-- map:end -->
 

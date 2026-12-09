@@ -3,6 +3,19 @@ id: example-genre
 title: 新玩法标题
 summary: 一句话写明玩家操作和首要技术问题。
 checked: '2026-12-09'
+dimensions:
+  feedback:
+    text: 写出一次操作的即时反馈与确认边界。
+    topic: turns
+  simulation:
+    text: 写出哪些活跃对象在同一步相互影响。
+    topic: batch
+  authority:
+    text: 指明最终写入结果的模块或进程。
+    topic: authority
+  persistence:
+    text: 区分重连、本局恢复与跨局状态。
+    topic: save
 tech:
   - id: content
     level: core
@@ -12,6 +25,11 @@ tech:
 # 新玩法标题
 
 写明平台、模式和核心玩法约束。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+<!-- dimensions:end -->
 
 ## 架构与操作链
 

@@ -5,11 +5,22 @@ group: 联网与对局
 summary: "让客户端发送意图，由拥有状态的进程裁定结果。"
 order: 13
 checked: '2026-12-09'
+frameworks:
+  - id: purrnet
+    reason: "用服务端写入的共享状态校验迟加入。"
+  - id: fishnet
+    reason: "用同步类型表达房间确认的状态。"
+  - id: mirror
+    reason: "通过 Command 提交意图，服务端更新 SyncVar。"
+  - id: et
+    reason: "用实体消息路由限制地图写入权。"
 ---
 
 # 服务器权威
 
 让客户端发送意图，由拥有状态的进程裁定结果。
+
+[从写入者到接收者：状态同步](state-sync.md)
 
 ## 何时采用
 
@@ -39,6 +50,13 @@ checked: '2026-12-09'
 - [英雄对战 MOBA](../genres/moba.md) · 核心　服务器统一裁定技能消耗、伤害与死亡。
 - [生存沙盒](../genres/survival.md) · 按需　开启联机时由服务器裁定采集与放置。
 - [MMORPG](../genres/mmorpg.md) · 核心　地图进程拥有角色当前位置与即时战斗。
+
+### 可选框架
+
+- [PurrNet](../frameworks/purrnet.md)　用服务端写入的共享状态校验迟加入。
+- [FishNet](../frameworks/fishnet.md)　用同步类型表达房间确认的状态。
+- [Mirror](../frameworks/mirror.md)　通过 Command 提交意图，服务端更新 SyncVar。
+- [ET](../frameworks/et.md)　用实体消息路由限制地图写入权。
 
 <!-- map:end -->
 

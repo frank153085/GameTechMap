@@ -5,6 +5,9 @@ group: 角色与模拟
 summary: "将目标选择、全局路径和局部避让分开。"
 order: 8
 checked: '2026-12-09'
+frameworks:
+  - id: recast
+    reason: "对照导航网格构建和运行时查询的职责。"
 ---
 
 # AI 与寻路
@@ -35,6 +38,10 @@ NPC 要在动态障碍间移动，或编队需要取得一致路线时采用。�
 - [小队合作 PvE](../genres/coop.md) · 核心　怪物在房主模拟中选目标和追击。
 - [即时战略 RTS](../genres/rts.md) · 核心　地形连通性和局部避让决定编队能否到达。
 - [英雄对战 MOBA](../genres/moba.md) · 核心　兵线与追击依赖地图路径。
+
+### 可选框架
+
+- [Recast / Detour](../frameworks/recast.md)　对照导航网格构建和运行时查询的职责。
 
 <!-- map:end -->
 

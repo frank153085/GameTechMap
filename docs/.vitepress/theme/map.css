@@ -37,3 +37,17 @@
 .architecture summary { color:var(--vp-c-text-2); cursor:pointer; font-size:13px; }
 .architecture pre { overflow:auto; white-space:pre-wrap; }
 @media(max-width:600px) { .map-page {padding-top:28px;} .map-intro {margin-bottom:18px;} .tech-matrix th:first-child{min-width:92px;} .map-caption {align-items:flex-start;} }
+.guide-links { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:14px; }
+.guide-links a,.decision-list a { color:var(--vp-c-brand-1); }
+.map-modes { flex-wrap:wrap; }
+.section-heading { margin:22px 0 10px; font-size:20px; line-height:1.4; font-weight:600; }
+.decision-list { margin:0; }
+.decision-list > div { display:grid; grid-template-columns:minmax(120px,1fr) minmax(0,3fr); gap:8px 18px; border-bottom:1px solid var(--vp-c-divider); padding:10px 0; }
+.decision-list dt { font-weight:600; }
+.decision-list dd { margin:0; }
+.architecture.sequence > div { overflow-x:auto; }
+@media(max-width:600px) {
+  .decision-list > div { grid-template-columns:1fr; gap:3px; }
+  .map-modes button { padding:7px 9px; }
+  .architecture.sequence svg { min-width:460px; }
+}

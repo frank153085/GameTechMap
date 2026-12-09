@@ -1,15 +1,20 @@
 ---
 id: lockstep
-title: "确定性锁步"
+title: "帧同步（确定性锁步）"
 group: 联网与对局
 summary: "各端在相同逻辑帧执行同一组命令，用输入带宽驱动大量实体。"
 order: 16
 checked: '2026-12-09'
+frameworks:
+  - id: ggpo
+    reason: "在线输入预测可叠加在逐帧确定性模拟上。"
 ---
 
-# 确定性锁步
+# 帧同步（确定性锁步）
 
 各端在相同逻辑帧执行同一组命令，用输入带宽驱动大量实体。
+
+[两种同步模型的同场景对照](../guides/sync-models.md) · [预测后回滚](rollback.md) · [权威状态同步](state-sync.md)
 
 ## 何时采用
 
@@ -31,7 +36,12 @@ checked: '2026-12-09'
 
 <!-- map:start -->
 
+- [格斗](../genres/fighting.md) · 按需　选择输入同步时固定逻辑帧；在线预测可再组合回滚。
 - [即时战略 RTS](../genres/rts.md) · 核心　在此联网方案中交换命令并保持各端确定。
+
+### 可选框架
+
+- [GGPO](../frameworks/ggpo.md)　在线输入预测可叠加在逐帧确定性模拟上。
 
 <!-- map:end -->
 

@@ -5,11 +5,20 @@ group: 联网与对局
 summary: "本地先执行输入，收到权威快照后重演尚未确认的操作。"
 order: 14
 checked: '2026-12-09'
+frameworks:
+  - id: purrnet
+    reason: "评估另装 PurrDiction 后预测对象的重演能力。"
+  - id: fishnet
+    reason: "对照 Replicate 与 Reconcile 输入和权威数据。"
+  - id: mirror
+    reason: "将实验性预测与常规远端插值分别验证。"
 ---
 
 # 移动预测与校正
 
 本地先执行输入，收到权威快照后重演尚未确认的操作。
+
+[状态同步与快照复制](state-sync.md) · [三种 Unity 联机框架对照](../guides/unity-networking.md)
 
 ## 何时采用
 
@@ -35,6 +44,12 @@ checked: '2026-12-09'
 - [竞技射击](../genres/shooter.md) · 核心　本地移动预测并在确认后重演输入。
 - [竞速](../genres/racing.md) · 核心　本车先执行驾驶输入，权威更新触发纠偏。
 - [英雄对战 MOBA](../genres/moba.md) · 按需　本地移动延迟影响操作时加入预测与校正。
+
+### 可选框架
+
+- [PurrNet](../frameworks/purrnet.md)　评估另装 PurrDiction 后预测对象的重演能力。
+- [FishNet](../frameworks/fishnet.md)　对照 Replicate 与 Reconcile 输入和权威数据。
+- [Mirror](../frameworks/mirror.md)　将实验性预测与常规远端插值分别验证。
 
 <!-- map:end -->
 

@@ -5,11 +5,16 @@ group: 联网与对局
 summary: "预测缺失的远端输入，错误时恢复旧状态并重算。"
 order: 15
 checked: '2026-12-09'
+frameworks:
+  - id: ggpo
+    reason: "适配保存、恢复和重演回调以验证迟到输入。"
 ---
 
 # 确定性回滚
 
 预测缺失的远端输入，错误时恢复旧状态并重算。
+
+[先比较输入同步和状态同步](../guides/sync-models.md) · [帧同步的确定性前提](lockstep.md)
 
 ## 何时采用
 
@@ -32,6 +37,10 @@ checked: '2026-12-09'
 <!-- map:start -->
 
 - [格斗](../genres/fighting.md) · 按需　加入在线对战并希望立即响应输入时保存历史并回滚。
+
+### 可选框架
+
+- [GGPO](../frameworks/ggpo.md)　适配保存、恢复和重演回调以验证迟到输入。
 
 <!-- map:end -->
 

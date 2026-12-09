@@ -20,11 +20,45 @@ tech:
   - id: effects
     level: conditional
     reason: "有限时加速道具时把有效期切成独立计算区间。"
+  - id: asset-updates
+    level: conditional
+    reason: "在线发布活动道具时验证配置字段与资源清单能共同激活。"
+dimensions:
+  feedback:
+    text: "点击领取先出现等待反馈，服务器回执后展示可用余额；离线收益按时间段结算。"
+    topic: time
+  simulation:
+    text: "按速率变化点和结算边界处理任务，离线期间可以直接计算时间段收益。"
+    topic: time
+  authority:
+    text: "服务器拥有时间游标和权威余额；客户端展示倒计时和收益明细。"
+    topic: transactions
+  persistence:
+    text: "退出后保留余额、产出等级、临时加速的有效期和最后结算时间，多设备共享同一份账。"
+    topic: save
+frameworks:
+  - id: luban
+    reason: "配套发布产出曲线和奖品定义。"
+  - id: yooasset
+    reason: "活动资源需与可读取的配置版本一起启用。"
+  - id: ugf
+    reason: "把检查资源、登录、进入养成界面组织成显式流程。"
 ---
 
 # 放置养成
 
 示例是在线账号养成，离线期间按产出速率累积奖励，服务器决定可领取时间区间。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 点击领取先出现等待反馈，服务器回执后展示可用余额；离线收益按时间段结算。 [模拟时钟与离线推进](../techniques/time.md)
+- **哪些对象必须一起模拟？** 按速率变化点和结算边界处理任务，离线期间可以直接计算时间段收益。 [模拟时钟与离线推进](../techniques/time.md)
+- **谁有权决定结果？** 服务器拥有时间游标和权威余额；客户端展示倒计时和收益明细。 [事务与幂等结算](../techniques/transactions.md)
+- **退出后哪些状态必须保留？** 退出后保留余额、产出等级、临时加速的有效期和最后结算时间，多设备共享同一份账。 [存档与恢复](../techniques/save.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -46,6 +80,13 @@ flowchart LR
 - **核心** · [事务与幂等结算](../techniques/transactions.md)　领取请求去重，发奖与推进时间边界原子提交。
 - **核心** · [存档与恢复](../techniques/save.md)　保存账号余额和结算游标。
 - **按需** · [技能与状态效果](../techniques/effects.md)　有限时加速道具时把有效期切成独立计算区间。
+- **按需** · [资源与配置更新](../techniques/asset-updates.md)　在线发布活动道具时验证配置字段与资源清单能共同激活。
+
+### 可选框架
+
+- [Luban](../frameworks/luban.md)　配套发布产出曲线和奖品定义。
+- [YooAsset](../frameworks/yooasset.md)　活动资源需与可读取的配置版本一起启用。
+- [Unity Game Framework](../frameworks/ugf.md)　把检查资源、登录、进入养成界面组织成显式流程。
 
 <!-- map:end -->
 

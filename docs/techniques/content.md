@@ -5,11 +5,18 @@ group: 规则与内容
 summary: "用稳定 ID 连接共享定义与每局状态。"
 order: 1
 checked: '2026-12-09'
+frameworks:
+  - id: luban
+    reason: "用生成器验证表间关系，区分配置结构与运行时实例。"
+  - id: yooasset
+    reason: "将生成数据和资源清单在兼容批次启用。"
 ---
 
 # 内容配置
 
 用稳定 ID 连接共享定义与每局状态。
+
+[新武器从导表到上线](asset-updates.md)
 
 ## 何时采用
 
@@ -37,6 +44,11 @@ checked: '2026-12-09'
 - [即时战略 RTS](../genres/rts.md) · 核心　单位和科技树配置需随回放版本固定。
 - [生存沙盒](../genres/survival.md) · 核心　配方与工具要求由数据定义。
 - [放置养成](../genres/idle.md) · 核心　产出、上限和升级曲线由可版本化配置定义。
+
+### 可选框架
+
+- [Luban](../frameworks/luban.md)　用生成器验证表间关系，区分配置结构与运行时实例。
+- [YooAsset](../frameworks/yooasset.md)　将生成数据和资源清单在兼容批次启用。
 
 <!-- map:end -->
 

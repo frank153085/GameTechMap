@@ -23,11 +23,45 @@ tech:
   - id: prediction
     level: conditional
     reason: "需要立即响应的本地移动时加入输入预测。"
+  - id: state-sync
+    level: core
+    reason: "房主发当前实体状态，迟加入先拿完整基线。"
+dimensions:
+  feedback:
+    text: "角色移动可先表现，拾取先显示交互反馈，物品归属等房主确认后才写进背包。"
+    topic: prediction
+  simulation:
+    text: "怪物、玩家、掉落物共享副本状态；按观察者发送相关对象，音效可以只在本地播放。"
+    topic: state-sync
+  authority:
+    text: "房主同时裁定两个玩家争抢的物品。第三人加入读取当前状态，不需要重演开箱动画。"
+    topic: state-sync
+  persistence:
+    text: "重连补怪物、宝箱和奖励归属；本局按检查点恢复，跨局只保留已结算的战利品。"
+    topic: sessions
+frameworks:
+  - id: purrnet
+    reason: "用服务器持有的同步变量验证战利品归属。"
+  - id: fishnet
+    reason: "用同步类型恢复迟加入者的副本状态。"
+  - id: mirror
+    reason: "用 SyncVar 和命令完成共享宝箱。"
 ---
 
 # 小队合作 PvE
 
 示例是好友组队闯关，房主托管一个短副本，队友可中途加入。房主退出时本局结束。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 角色移动可先表现，拾取先显示交互反馈，物品归属等房主确认后才写进背包。 [移动预测与校正](../techniques/prediction.md)
+- **哪些对象必须一起模拟？** 怪物、玩家、掉落物共享副本状态；按观察者发送相关对象，音效可以只在本地播放。 [状态同步与快照复制](../techniques/state-sync.md)
+- **谁有权决定结果？** 房主同时裁定两个玩家争抢的物品。第三人加入读取当前状态，不需要重演开箱动画。 [状态同步与快照复制](../techniques/state-sync.md)
+- **退出后哪些状态必须保留？** 重连补怪物、宝箱和奖励归属；本局按检查点恢复，跨局只保留已结算的战利品。 [房间与对局生命周期](../techniques/sessions.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -50,6 +84,13 @@ flowchart LR
 - **按需** · [技能与状态效果](../techniques/effects.md)　有多来源增益时按实例维护层数。
 - **按需** · [存档与恢复](../techniques/save.md)　跨局保留战利品时记录结算与检查点。
 - **按需** · [移动预测与校正](../techniques/prediction.md)　需要立即响应的本地移动时加入输入预测。
+- **核心** · [状态同步与快照复制](../techniques/state-sync.md)　房主发当前实体状态，迟加入先拿完整基线。
+
+### 可选框架
+
+- [PurrNet](../frameworks/purrnet.md)　用服务器持有的同步变量验证战利品归属。
+- [FishNet](../frameworks/fishnet.md)　用同步类型恢复迟加入者的副本状态。
+- [Mirror](../frameworks/mirror.md)　用 SyncVar 和命令完成共享宝箱。
 
 <!-- map:end -->
 
@@ -58,6 +99,10 @@ flowchart LR
 - **Unity**　以 GameObject 组织副本的示例首选 Unity Netcode for GameObjects，用持久状态支持迟加入，用 RPC 表达意图和即时反馈。
 - **Unreal**　若用 Unreal 的 Character、AI 和能力系统搭建三维战斗，可用 Listen Server 与属性复制；需要房主离开仍在线时改用独立服务器。
 - **框架边界**　网络框架提供对象复制和消息递送。宝箱权限、掉落去重、离队处理和存档边界属于副本规则。
+
+### 联机路线的取舍
+
+副本包含怪物 AI 和共同拾取，先选择状态同步，让房主发送已确认的世界。若改为规则可完全重演的双人战斗，再测试输入同步是否能节省复制成本。先做双人争抢与第三人加入。[状态同步](../techniques/state-sync.md) · [三种 Unity 网络框架对照](../guides/unity-networking.md)
 
 ## 难点验证
 

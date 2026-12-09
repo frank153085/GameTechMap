@@ -2,7 +2,10 @@
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { data } from './catalog.data'
-const { genres, techniques } = data
+const { genres, techniques, frameworks, dimensions } = data
+const dimension = ref(dimensions[0].key)
+const frameworkGroups = [...new Set(frameworks.map(f => f.group))]
+const techById = new Map(techniques.map(t => [t.id,t]))
 const groups = [...new Set(techniques.map(t=>t.group))]
 const mode = ref('genre')
 const group = ref(groups[0])
@@ -17,23 +20,41 @@ function inspect(id) { topic.value=id; mode.value='topic' }
 </script>
 <template>
 <main class="map-page" aria-label="游戏技术地图">
-  <header class="map-intro"><h1>游戏开发技术地图</h1><p>从一种玩法出发，找到核心系统、选型依据和第一个值得做的原型。</p></header>
+  <header class="map-intro"><h1>游戏开发技术地图</h1><p>从一种玩法出发，找到核心系统、选型依据和第一个值得做的原型。</p><nav class="guide-links" aria-label="选型对照"><a :href="link('guides','sync-models')">帧同步与状态同步</a><a :href="link('guides','unity-networking')">Unity 联机框架对照</a><a :href="link('techniques','asset-updates')">资源与配置更新</a></nav></header>
   <section aria-label="交叉索引">
     <div class="map-toolbar">
       <div class="map-modes" aria-label="阅读方式">
         <button :aria-pressed="mode==='genre'" @click="mode='genre'">按游戏类型</button>
+        <button :aria-pressed="mode==='dimension'" @click="mode='dimension'">比较玩法约束</button>
         <button :aria-pressed="mode==='topic'" @click="mode='topic'">按共用技术</button>
+        <button :aria-pressed="mode==='framework'" @click="mode='framework'">按框架看</button>
       </div>
       <label v-if="mode==='genre'">技术分类 <select v-model="group"><option v-for="item in groups" :key="item">{{item}}</option></select></label>
-      <label v-else>共用技术 <select v-model="topic"><optgroup v-for="cat in groups" :key="cat" :label="cat"><option v-for="t in techniques.filter(t=>t.group===cat)" :value="t.id" :key="t.id">{{t.title}}</option></optgroup></select></label>
+      <label v-else-if="mode==='dimension'">比较维度 <select v-model="dimension"><option v-for="d in dimensions" :key="d.key" :value="d.key">{{d.label}}</option></select></label>
+      <label v-else-if="mode==='topic'">共用技术 <select v-model="topic"><optgroup v-for="cat in groups" :key="cat" :label="cat"><option v-for="t in techniques.filter(t=>t.group===cat)" :value="t.id" :key="t.id">{{t.title}}</option></optgroup></select></label>
     </div>
     <template v-if="mode==='genre'">
-      <div class="map-caption"><span>{{genres.length}} 种玩法 · {{techniques.length}} 项技术</span><span><b>●</b> 核心　<span class="ring">◇</span> 按需　— 未列入示例</span></div>
+      <div class="map-caption"><span>{{genres.length}} 种玩法 · {{techniques.length}} 项技术 · {{frameworks.length}} 个框架</span><span><b>●</b> 核心　<span class="ring">◇</span> 按需　— 未列入示例</span></div>
       <div class="matrix-scroll" role="region" aria-label="玩法与技术对照，可横向滚动" tabindex="0">
         <table class="tech-matrix"><thead><tr><th scope="col">游戏类型</th><th v-for="t in columns" :key="t.id" scope="col"><button @click="inspect(t.id)">{{t.title}}</button></th></tr></thead>
         <tbody><tr v-for="g in genres" :key="g.id"><th scope="row"><a :href="link('genres',g.id)">{{g.title}}</a></th>
         <td v-for="t in columns" :key="t.id"><a v-if="reference(g,t)" :class="reference(g,t).level" :href="link('genres',g.id)+'#技术组合'" :title="reference(g,t).reason" :aria-label="g.title+'，'+t.title+'，'+level(reference(g,t).level)+'。'+reference(g,t).reason">{{reference(g,t).level==='core'?'●':'◇'}}</a><span v-else class="empty-mark" aria-label="未列入示例">—</span></td></tr></tbody></table>
       </div>
+    </template>
+    <template v-else-if="mode==='dimension'">
+      <h2 class="section-heading">{{dimensions.find(d=>d.key===dimension).question}}</h2>
+      <dl class="decision-list">
+        <div v-for="g in genres" :key="g.id"><dt><a :href="link('genres',g.id)+'#玩法约束与架构选择'">{{g.title}}</a></dt>
+          <dd>{{g.dimensions[dimension].text}} <a :href="link('techniques',g.dimensions[dimension].topic)">{{techById.get(g.dimensions[dimension].topic).title}}</a></dd></div>
+      </dl>
+    </template>
+    <template v-else-if="mode==='framework'">
+      <section v-for="category in frameworkGroups" :key="category" class="framework-group">
+        <h2 class="section-heading">{{category}}</h2>
+        <dl class="decision-list"><div v-for="f in frameworks.filter(f=>f.group===category)" :key="f.id">
+          <dt><a :href="link('frameworks',f.id)">{{f.title}}</a></dt><dd>{{f.summary}}</dd>
+        </div></dl>
+      </section>
     </template>
     <template v-else>
       <article class="map-topic"><h2>{{selected.title}}</h2><p>{{selected.summary}}</p><a :href="link('techniques',selected.id)">阅读专题与引擎实现 →</a></article>

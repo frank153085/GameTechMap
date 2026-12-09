@@ -9,6 +9,24 @@
 3. 用文字和 Mermaid 表达同一条操作链。每个失败案例写出复现条件、观察量和通过标准。引擎选型写明替代路线的触发条件，引用官方文档或上游仓库，并填写 `checked`。
 4. 运行 `npm run sync`、`npm test` 和 `npm run build`。提交条目以及自动刷新的 README、类型页与技术页索引。首页矩阵与侧栏从 frontmatter 生成。
 
+## 填写四项判断
+
+在玩法 frontmatter 的 `dimensions` 中填写 `feedback`、`simulation`、`authority` 和 `persistence`。每项的 `text` 用一个具体操作说明取舍，`topic` 指向帮助实施这一决定的技术 ID。网页横向比较和 Markdown 的四问由同一份字段生成；手写正文放在生成标记之外。
+
+## 框架与双向引用
+
+复制仓库的 `templates/framework.md` 到 `docs/frameworks/<id>.md`，填写分组、接入方式、责任边界和一个可以观察结果的原型。用固定版本或提交链接标记核对范围，附该版本许可原文；扩展包、付费功能和实验特性写明发行边界。
+
+在实际使用该框架的玩法页或技术页 frontmatter 中声明可选的引用列表。例如：
+
+```yaml
+frameworks:
+  - id: luban
+    reason: 导出武器定义，并验证表间引用。
+```
+
+运行 `npm run sync` 后检查该页的“可选框架”、框架页的反查和 README 目录。提交生成结果即可让 GitHub 阅读与网页数据一致。
+
 ## 新增或更新技术
 
 复制 `templates/technique.md` 到 `docs/techniques/<id>.md`。复用既有分类，或通过 `group` 开辟新分类。在使用该技术的类型页添加关系；运行同步命令后，技术页将列出所有关联玩法及原因。更新框架能力时核对实际文档版本，调整适用条件和核对日期。

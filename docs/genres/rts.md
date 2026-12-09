@@ -23,11 +23,41 @@ tech:
   - id: sessions
     level: conditional
     reason: "有在线匹配和掉线处理时管理对局阶段。"
+  - id: state-sync
+    level: conditional
+    reason: 当跨端确定性或隐藏信息成为约束时，可改评按视野复制的权威路线。
+dimensions:
+  feedback:
+    text: "框选和命令标记可以先显示；单位实际移动从全体约定的命令帧开始。"
+    topic: lockstep
+  simulation:
+    text: "全局会影响战果的单位、寻路与生产同一逻辑步推进；屏幕外单位依然可能影响战局。"
+    topic: batch
+  authority:
+    text: "各端按同一组有序命令演算；服务端可排定命令帧、核验状态摘要并确认胜负。"
+    topic: lockstep
+  persistence:
+    text: "迟加入需快照加后续命令；战役续玩保存基地与生产队列，跨局录像保存规则版本和输入。"
+    topic: save
+frameworks:
+  - id: recast
+    reason: "评估群体路径查询并验证锁步所需的跨平台一致性。"
 ---
 
 # 即时战略 RTS
 
 示例是俯视基地战，玩家用少量命令驱动大量单位。联网方案采用确定性锁步，各端共同推进逻辑。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 框选和命令标记可以先显示；单位实际移动从全体约定的命令帧开始。 [帧同步（确定性锁步）](../techniques/lockstep.md)
+- **哪些对象必须一起模拟？** 全局会影响战果的单位、寻路与生产同一逻辑步推进；屏幕外单位依然可能影响战局。 [批量模拟](../techniques/batch.md)
+- **谁有权决定结果？** 各端按同一组有序命令演算；服务端可排定命令帧、核验状态摘要并确认胜负。 [帧同步（确定性锁步）](../techniques/lockstep.md)
+- **退出后哪些状态必须保留？** 迟加入需快照加后续命令；战役续玩保存基地与生产队列，跨局录像保存规则版本和输入。 [存档与恢复](../techniques/save.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -46,10 +76,15 @@ flowchart LR
 
 - **核心** · [AI 与寻路](../techniques/navigation.md)　地形连通性和局部避让决定编队能否到达。
 - **核心** · [批量模拟](../techniques/batch.md)　同类单位分批处理移动与索敌。
-- **核心** · [确定性锁步](../techniques/lockstep.md)　在此联网方案中交换命令并保持各端确定。
+- **核心** · [帧同步（确定性锁步）](../techniques/lockstep.md)　在此联网方案中交换命令并保持各端确定。
 - **核心** · [内容配置](../techniques/content.md)　单位和科技树配置需随回放版本固定。
 - **按需** · [实例化绘制与远近细节](../techniques/rendering.md)　大量重复单位导致绘制提交过高时做实例化。
 - **按需** · [房间与对局生命周期](../techniques/sessions.md)　有在线匹配和掉线处理时管理对局阶段。
+- **按需** · [状态同步与快照复制](../techniques/state-sync.md)　当跨端确定性或隐藏信息成为约束时，可改评按视野复制的权威路线。
+
+### 可选框架
+
+- [Recast / Detour](../frameworks/recast.md)　评估群体路径查询并验证锁步所需的跨平台一致性。
 
 <!-- map:end -->
 
@@ -58,6 +93,10 @@ flowchart LR
 - **Unity**　以命令模拟为核心时，首选 Unity 的独立 C# 模拟加 Unity 表现层，性能分析后再把热点迁至 Jobs/Burst。
 - **Unreal**　需要大规模三维单位表现时可用 Unreal 的 MassEntity 做批处理。若选择权威状态同步，则要另算单位可见性与带宽预算。
 - **框架边界**　Recast/Detour 可参考导航查询，但跨平台锁步必须单独证明导航结果和运算顺序可重现。
+
+### 联机路线的取舍
+
+多单位由少量命令驱动时先评估输入锁步。若目标平台无法稳定复现寻路，或隐藏信息必须留在服务器，改做按视野复制的权威方案。原型先对同一场交战比对逐帧摘要，再量每玩家可见实体的快照成本。[同步模型对照](../guides/sync-models.md)
 
 ## 难点验证
 

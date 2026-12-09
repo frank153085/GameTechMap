@@ -20,11 +20,40 @@ tech:
   - id: transactions
     level: conditional
     reason: "在线市场需要将扣款和交付作为一次结算。"
+dimensions:
+  feedback:
+    text: "拖放设备立即显示占地预览。订单进入队列后显示预留原料，库存产出等任务到期再增加。"
+    topic: time
+  simulation:
+    text: "网格可以容纳大量建筑；当前步只唤醒到期任务和受影响的运输段，共享库存的订单按序处理。"
+    topic: batch
+  authority:
+    text: "本地模拟器单独写库存及预留。在线市场出现后，成交和扣款交给同一个权威账本。"
+    topic: transactions
+  persistence:
+    text: "在稳定模拟步一起保存仓库、在制任务、模拟时钟和预留关系；恢复后继续剩余工时。"
+    topic: save
+frameworks:
+  - id: unitask
+    reason: "取消已离开的工厂界面上的异步读取。"
+  - id: messagepack
+    reason: "用稳定键编码生产任务快照并做旧档回放。"
 ---
 
 # 模拟经营
 
 示例是可暂停和倍速的单机工厂。运输与生产争用库存，玩家可以在任意批次结束后存档。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 拖放设备立即显示占地预览。订单进入队列后显示预留原料，库存产出等任务到期再增加。 [模拟时钟与离线推进](../techniques/time.md)
+- **哪些对象必须一起模拟？** 网格可以容纳大量建筑；当前步只唤醒到期任务和受影响的运输段，共享库存的订单按序处理。 [批量模拟](../techniques/batch.md)
+- **谁有权决定结果？** 本地模拟器单独写库存及预留。在线市场出现后，成交和扣款交给同一个权威账本。 [事务与幂等结算](../techniques/transactions.md)
+- **退出后哪些状态必须保留？** 在稳定模拟步一起保存仓库、在制任务、模拟时钟和预留关系；恢复后继续剩余工时。 [存档与恢复](../techniques/save.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -46,6 +75,11 @@ flowchart LR
 - **核心** · [存档与恢复](../techniques/save.md)　存储库存、预留和在制任务的同一时点。
 - **按需** · [批量模拟](../techniques/batch.md)　逐建筑更新成为瓶颈时按任务到期时间或区域成批调度。
 - **按需** · [事务与幂等结算](../techniques/transactions.md)　在线市场需要将扣款和交付作为一次结算。
+
+### 可选框架
+
+- [UniTask](../frameworks/unitask.md)　取消已离开的工厂界面上的异步读取。
+- [MessagePack-CSharp](../frameworks/messagepack.md)　用稳定键编码生产任务快照并做旧档回放。
 
 <!-- map:end -->
 

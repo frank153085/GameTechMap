@@ -5,6 +5,15 @@ group: 联网与对局
 summary: "规定何时可以加入、恢复控制、结束对局并发放结果。"
 order: 18
 checked: '2026-12-09'
+frameworks:
+  - id: nakama
+    reason: "比较服务端权威房间与独立战斗进程路线。"
+  - id: agones
+    reason: "匹配后分配一个就绪的独立游戏进程。"
+  - id: et
+    reason: "记录跨场景移交期间的实体所有者。"
+  - id: ugf
+    reason: "用客户端流程组织登录、匹配与返回。"
 ---
 
 # 房间与对局生命周期
@@ -37,6 +46,13 @@ checked: '2026-12-09'
 - [即时战略 RTS](../genres/rts.md) · 按需　有在线匹配和掉线处理时管理对局阶段。
 - [英雄对战 MOBA](../genres/moba.md) · 核心　管理选人、开战、结束和重连。
 - [MMORPG](../genres/mmorpg.md) · 核心　会话管理角色在城镇、副本间的移交。
+
+### 可选框架
+
+- [Nakama](../frameworks/nakama.md)　比较服务端权威房间与独立战斗进程路线。
+- [Agones](../frameworks/agones.md)　匹配后分配一个就绪的独立游戏进程。
+- [ET](../frameworks/et.md)　记录跨场景移交期间的实体所有者。
+- [Unity Game Framework](../frameworks/ugf.md)　用客户端流程组织登录、匹配与返回。
 
 <!-- map:end -->
 

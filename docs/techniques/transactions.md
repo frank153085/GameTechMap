@@ -5,6 +5,9 @@ group: 存档与经济
 summary: "将资产变化和请求结果一起提交，令重试得到相同回执。"
 order: 20
 checked: '2026-12-09'
+frameworks:
+  - id: nakama
+    reason: "将对局奖励和账号持久化之间的请求设计成可重试。"
 ---
 
 # 事务与幂等结算
@@ -35,6 +38,10 @@ checked: '2026-12-09'
 - [回合制卡牌](../genres/turn-card.md) · 按需　发放跨局奖励时对同一对局结算去重。
 - [MMORPG](../genres/mmorpg.md) · 核心　背包交换与货币变动必须只提交一次。
 - [放置养成](../genres/idle.md) · 核心　领取请求去重，发奖与推进时间边界原子提交。
+
+### 可选框架
+
+- [Nakama](../frameworks/nakama.md)　将对局奖励和账号持久化之间的请求设计成可重试。
 
 <!-- map:end -->
 

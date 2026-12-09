@@ -20,11 +20,38 @@ tech:
   - id: save
     level: conditional
     reason: "设置中途复活点时保存检查点和已取物品。"
+dimensions:
+  feedback:
+    text: "跳跃按下后在最近的合法逻辑步起跳。落地缓冲由控制器消费，镜头平滑单独处理。"
+    topic: motion
+  simulation:
+    text: "角色、脚下的移动平台和碰撞体在同一步交换位移；背景视差只随显示帧更新。"
+    topic: physics
+  authority:
+    text: "单机控制器裁定落地、受击和收集，动画读取已确认状态。"
+    topic: motion
+  persistence:
+    text: "退出到检查点时保留已取物品与复活点；临时速度和跳跃缓冲在复活时重置。"
+    topic: save
+frameworks:
+  - id: box2d
+    reason: "对照二维接触和形状扫掠，验证角色过接缝。"
 ---
 
 # 平台跳跃
 
 示例是单机侧视闯关。跳跃高度、离开边缘后的宽限时间和落地前的预输入决定操作手感。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 跳跃按下后在最近的合法逻辑步起跳。落地缓冲由控制器消费，镜头平滑单独处理。 [角色运动与动作状态机](../techniques/motion.md)
+- **哪些对象必须一起模拟？** 角色、脚下的移动平台和碰撞体在同一步交换位移；背景视差只随显示帧更新。 [碰撞与物理](../techniques/physics.md)
+- **谁有权决定结果？** 单机控制器裁定落地、受击和收集，动画读取已确认状态。 [角色运动与动作状态机](../techniques/motion.md)
+- **退出后哪些状态必须保留？** 退出到检查点时保留已取物品与复活点；临时速度和跳跃缓冲在复活时重置。 [存档与恢复](../techniques/save.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -46,6 +73,10 @@ flowchart LR
 - **核心** · [模拟时钟与离线推进](../techniques/time.md)　固定模拟步保持起跳轨迹稳定。
 - **按需** · [动画与战斗表现](../techniques/animation.md)　有起跳、转向和落地混合时让动画读取动作状态。
 - **按需** · [存档与恢复](../techniques/save.md)　设置中途复活点时保存检查点和已取物品。
+
+### 可选框架
+
+- [Box2D](../frameworks/box2d.md)　对照二维接触和形状扫掠，验证角色过接缝。
 
 <!-- map:end -->
 

@@ -20,11 +20,41 @@ tech:
   - id: save
     level: conditional
     reason: "需要幽灵车挑战时按赛道版本保存轨迹。"
+  - id: state-sync
+    level: core
+    reason: 服务器回传赛段和车辆状态；本车校正与对手插值分别处理。
+dimensions:
+  feedback:
+    text: "转向和油门需要本地即刻反馈；圈速以服务器确认的过线顺序为准，对手车辆可插值显示。"
+    topic: prediction
+  simulation:
+    text: "轮胎、悬挂和车身同一步求解；发生接触的车辆可能互相影响，幽灵车只播放轨迹。"
+    topic: physics
+  authority:
+    text: "服务器裁定检查点、赛段和成绩；本车预测的出弯位置可被校正。"
+    topic: authority
+  persistence:
+    text: "中途重连补车辆状态与已过检查点；赛后保存成绩、赛道版本和幽灵轨迹。"
+    topic: save
+frameworks:
+  - id: mirror
+    reason: "对手车辆可用快照插值，本车预测需单独评估。"
 ---
 
 # 竞速
 
 示例是三维赛道计时竞速，支持联网同场比拼。服务器裁定圈次，本车即时预测驾驶响应。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 转向和油门需要本地即刻反馈；圈速以服务器确认的过线顺序为准，对手车辆可插值显示。 [移动预测与校正](../techniques/prediction.md)
+- **哪些对象必须一起模拟？** 轮胎、悬挂和车身同一步求解；发生接触的车辆可能互相影响，幽灵车只播放轨迹。 [碰撞与物理](../techniques/physics.md)
+- **谁有权决定结果？** 服务器裁定检查点、赛段和成绩；本车预测的出弯位置可被校正。 [服务器权威](../techniques/authority.md)
+- **退出后哪些状态必须保留？** 中途重连补车辆状态与已过检查点；赛后保存成绩、赛道版本和幽灵轨迹。 [存档与恢复](../techniques/save.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -46,6 +76,11 @@ flowchart LR
 - **核心** · [服务器权威](../techniques/authority.md)　服务器确认检查点顺序与成绩。
 - **核心** · [移动预测与校正](../techniques/prediction.md)　本车先执行驾驶输入，权威更新触发纠偏。
 - **按需** · [存档与恢复](../techniques/save.md)　需要幽灵车挑战时按赛道版本保存轨迹。
+- **核心** · [状态同步与快照复制](../techniques/state-sync.md)　服务器回传赛段和车辆状态；本车校正与对手插值分别处理。
+
+### 可选框架
+
+- [Mirror](../frameworks/mirror.md)　对手车辆可用快照插值，本车预测需单独评估。
 
 <!-- map:end -->
 

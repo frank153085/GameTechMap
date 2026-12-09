@@ -20,11 +20,43 @@ tech:
   - id: interest
     level: conditional
     reason: "地图有隐蔽区域时按可见性限制对象数据。"
+  - id: state-sync
+    level: core
+    reason: "权威位置与命中结果按快照或字段复制下发。"
+dimensions:
+  feedback:
+    text: "准星、移动与枪口反馈先响应；服务器裁定命中后才更新血量，对手按快照看到结果。"
+    topic: prediction
+  simulation:
+    text: "参与移动碰撞的角色、射线与有限历史姿态需要匹配时刻；其他对象按相关性复制。"
+    topic: interest
+  authority:
+    text: "独立服务器核验弹药、射击序号与命中；本地枪口反馈不产生伤害。"
+    topic: authority
+  persistence:
+    text: "比赛中重连要补当前比分、角色和弹药；跨局保存赛果和排名，移动输入缓冲随本局释放。"
+    topic: sessions
+frameworks:
+  - id: fishnet
+    reason: "对照移动预测与碰撞体回溯的不同职责。"
+  - id: agones
+    reason: "需要独立对局服时分配空闲进程。"
 ---
 
 # 竞技射击
 
 示例是 PC 上的竞技房间，角色快速移动，武器包含即时命中射线。独立服务器负责最终位置与伤害。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 准星、移动与枪口反馈先响应；服务器裁定命中后才更新血量，对手按快照看到结果。 [移动预测与校正](../techniques/prediction.md)
+- **哪些对象必须一起模拟？** 参与移动碰撞的角色、射线与有限历史姿态需要匹配时刻；其他对象按相关性复制。 [兴趣管理与视野过滤](../techniques/interest.md)
+- **谁有权决定结果？** 独立服务器核验弹药、射击序号与命中；本地枪口反馈不产生伤害。 [服务器权威](../techniques/authority.md)
+- **退出后哪些状态必须保留？** 比赛中重连要补当前比分、角色和弹药；跨局保存赛果和排名，移动输入缓冲随本局释放。 [房间与对局生命周期](../techniques/sessions.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -46,6 +78,12 @@ flowchart LR
 - **核心** · [碰撞与物理](../techniques/physics.md)　射线与历史碰撞体用于即时命中查询。
 - **核心** · [房间与对局生命周期](../techniques/sessions.md)　房间锁定开局、重生与赛果提交阶段。
 - **按需** · [兴趣管理与视野过滤](../techniques/interest.md)　地图有隐蔽区域时按可见性限制对象数据。
+- **核心** · [状态同步与快照复制](../techniques/state-sync.md)　权威位置与命中结果按快照或字段复制下发。
+
+### 可选框架
+
+- [FishNet](../frameworks/fishnet.md)　对照移动预测与碰撞体回溯的不同职责。
+- [Agones](../frameworks/agones.md)　需要独立对局服时分配空闲进程。
 
 <!-- map:end -->
 
@@ -54,6 +92,10 @@ flowchart LR
 - **Unity**　已有 ECS 移动模拟且需要在客户端重演时，可选 Unity Netcode for Entities 的预测实体，命中历史与武器规则自行实现。
 - **Unreal**　以三维角色移动和独立竞技服务器为起点时首选 Unreal。Character Movement 提供移动复制与校正，再接入武器裁定。
 - **框架边界**　移动预测和命中回溯是两条独立机制。传输层不会替项目决定回溯上限、射速或掩体取舍。
+
+### 联机路线的取舍
+
+快速移动需要本地先响应，命中和掩体争议需要权威时刻。首选状态复制配合本地移动预测；若玩法改为小范围且全部碰撞均可确定性重演，再试输入回滚。先在遮挡边缘记录输入序号、快照和命中裁定。[同步模型对照](../guides/sync-models.md)
 
 ## 难点验证
 

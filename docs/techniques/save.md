@@ -5,6 +5,9 @@ group: 存档与经济
 summary: "建立可以重建玩法状态的快照，明确写入时点和版本迁移。"
 order: 19
 checked: '2026-12-09'
+frameworks:
+  - id: messagepack
+    reason: "评估版本化存档的编解码与字段兼容。"
 ---
 
 # 存档与恢复
@@ -41,6 +44,10 @@ checked: '2026-12-09'
 - [生存沙盒](../genres/survival.md) · 核心　用稳定 ID 保存采集、建造和容器的变更。
 - [MMORPG](../genres/mmorpg.md) · 核心　角色和装备需要跨会话保存。
 - [放置养成](../genres/idle.md) · 核心　保存账号余额和结算游标。
+
+### 可选框架
+
+- [MessagePack-CSharp](../frameworks/messagepack.md)　评估版本化存档的编解码与字段兼容。
 
 <!-- map:end -->
 

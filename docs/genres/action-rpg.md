@@ -20,11 +20,43 @@ tech:
   - id: authority
     level: conditional
     reason: "加入协作战斗时由服务器裁定命中与消耗。"
+  - id: asset-updates
+    level: conditional
+    reason: "允许客户端独立下载新武器和图标时配套发布资源与配置。"
+dimensions:
+  feedback:
+    text: "按键先给起手姿势；有效窗口内才可扣血，取消动作要立即关掉尚未结算的窗口。"
+    topic: animation
+  simulation:
+    text: "同一击涉及攻击者、目标、武器扫掠和生效的修正。远景角色可按重要性降频。"
+    topic: physics
+  authority:
+    text: "本地战斗模型持有消耗、命中与硬直。联机版将这些写入权移到战斗服务器。"
+    topic: authority
+  persistence:
+    text: "装备和任务跨场景保留；读档恢复生命和检查点，进行到一半的招式按存档边界重置。"
+    topic: save
+frameworks:
+  - id: luban
+    reason: "导出武器定义并与效果 ID 对齐。"
+  - id: yooasset
+    reason: "上线新武器时按清单交付图标、模型及依赖。"
 ---
 
 # 动作 RPG
 
 示例是第三人称单机近战。一次攻击可以被闪避取消，武器能给目标施加持续效果。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 按键先给起手姿势；有效窗口内才可扣血，取消动作要立即关掉尚未结算的窗口。 [动画与战斗表现](../techniques/animation.md)
+- **哪些对象必须一起模拟？** 同一击涉及攻击者、目标、武器扫掠和生效的修正。远景角色可按重要性降频。 [碰撞与物理](../techniques/physics.md)
+- **谁有权决定结果？** 本地战斗模型持有消耗、命中与硬直。联机版将这些写入权移到战斗服务器。 [服务器权威](../techniques/authority.md)
+- **退出后哪些状态必须保留？** 装备和任务跨场景保留；读档恢复生命和检查点，进行到一半的招式按存档边界重置。 [存档与恢复](../techniques/save.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -46,6 +78,12 @@ flowchart LR
 - **核心** · [动画与战斗表现](../techniques/animation.md)　动画时间与有效判定窗口对齐。
 - **核心** · [碰撞与物理](../techniques/physics.md)　武器扫掠与受击体提供候选命中。
 - **按需** · [服务器权威](../techniques/authority.md)　加入协作战斗时由服务器裁定命中与消耗。
+- **按需** · [资源与配置更新](../techniques/asset-updates.md)　允许客户端独立下载新武器和图标时配套发布资源与配置。
+
+### 可选框架
+
+- [Luban](../frameworks/luban.md)　导出武器定义并与效果 ID 对齐。
+- [YooAsset](../frameworks/yooasset.md)　上线新武器时按清单交付图标、模型及依赖。
 
 <!-- map:end -->
 

@@ -9,7 +9,7 @@ function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(),'game-tech-map-test-'))
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}))
   fs.mkdirSync(path.join(root,'docs'))
-  for (const folder of ['genres','techniques']) fs.cpSync(path.join(project,'docs',folder),path.join(root,'docs',folder),{recursive:true})
+  for (const folder of ['genres','techniques','frameworks','guides']) fs.cpSync(path.join(project,'docs',folder),path.join(root,'docs',folder),{recursive:true})
   for (const file of ['README.md','docs/contributing.md']) fs.copyFileSync(path.join(project,file),path.join(root,file))
   return root
 }
@@ -56,4 +56,42 @@ test('检查普通链接、参考式链接和页内锚点',t=>{
   assert.throws(()=>checkLinks(root),/失效锚点/)
   fs.writeFileSync(file,'[技术](docs/genres/tower-defense.md#技术组合)')
   checkLinks(root)
+})
+
+test('四项判断与正文链接一致，缺失判断时校验失败',t=>{
+  const root=fixture(t)
+  const {genres,dimensions} = syncCatalog(root,false)
+  for (const g of genres) {
+    const doc=fs.readFileSync(path.join(root,'docs/genres',g.id+'.md'),'utf8')
+    for (const {key} of dimensions) assert.ok(doc.includes(g.dimensions[key].text))
+  }
+  const file=path.join(root,'docs/genres/fighting.md')
+  fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('  feedback:','  unmatched:'))
+  assert.throws(()=>readCatalog(root),/玩法判断/)
+})
+
+test('新增框架自动进入目录和两个方向的引用，陈旧内容及错误引用会被发现',t=>{
+  const root=fixture(t)
+  const fw=path.join(root,'docs/frameworks')
+  const extra=path.join(fw,'trial-kit.md')
+  const original=fs.readFileSync(path.join(fw,'luban.md'),'utf8')
+  fs.writeFileSync(extra,original.replace('id: luban','id: trial-kit').replace('title: "Luban"','title: "试验框架"'))
+  for (const rel of ['genres/idle.md','techniques/content.md']) {
+    const file=path.join(root,'docs',rel)
+    fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('frameworks:\n','frameworks:\n  - id: trial-kit\n    reason: 新框架引用测试。\n'))
+  }
+  assert.throws(()=>syncCatalog(root,false),/索引需要更新/)
+  const {frameworks}=syncCatalog(root,true)
+  assert.ok(frameworks.some(f=>f.id==='trial-kit'))
+  const backlinks=fs.readFileSync(extra,'utf8')
+  assert.match(backlinks,/genres\/idle\.md/)
+  assert.match(backlinks,/techniques\/content\.md/)
+  for (const file of ['README.md','docs/genres/idle.md','docs/techniques/content.md']) {
+    assert.match(fs.readFileSync(path.join(root,file),'utf8'),/frameworks\/trial-kit\.md/)
+  }
+  checkLinks(root)
+  fs.writeFileSync(extra,original)
+  assert.throws(()=>readCatalog(root),/重复 ID/)
+  fs.unlinkSync(extra)
+  assert.throws(()=>readCatalog(root),/未知框架/)
 })

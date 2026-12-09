@@ -26,11 +26,46 @@ tech:
   - id: generation
     level: conditional
     reason: "程序化地形需绑定种子与生成器版本。"
+  - id: asset-updates
+    level: conditional
+    reason: "新增地形资源需要在加载区块前安装兼容版本。"
+  - id: state-sync
+    level: conditional
+    reason: 联机时先传区块基线，再传附近建筑与容器的状态差量。
+dimensions:
+  feedback:
+    text: "放置预览跟手，建筑落地及材料扣减等待权威确认。进入远处区块前需保证碰撞就绪。"
+    topic: streaming
+  simulation:
+    text: "附近玩家、容器与建筑参与交互；远处区块可以只保留差量，资源驻留与复制范围分别控制。"
+    topic: interest
+  authority:
+    text: "服务器验证采集、占地和背包扣减；客户端只预览建筑和加载资源。"
+    topic: authority
+  persistence:
+    text: "重连补附近区块；退出世界后保存稳定实体 ID、跨区建筑、容器与地形变化。"
+    topic: save
+frameworks:
+  - id: yooasset
+    reason: "按版本交付区块依赖，玩家建造差量另存。"
+  - id: unitask
+    reason: "在玩家折返时取消过时的加载等待。"
 ---
 
 # 生存沙盒
 
 示例是可存档、可联机的生存建造世界。玩家离开区块后再回来，采集、容器和建筑状态需要保留。
+
+## 玩法约束与架构选择
+
+<!-- dimensions:start -->
+
+- **玩家的操作要多快得到反馈？** 放置预览跟手，建筑落地及材料扣减等待权威确认。进入远处区块前需保证碰撞就绪。 [世界分块与流式加载](../techniques/streaming.md)
+- **哪些对象必须一起模拟？** 附近玩家、容器与建筑参与交互；远处区块可以只保留差量，资源驻留与复制范围分别控制。 [兴趣管理与视野过滤](../techniques/interest.md)
+- **谁有权决定结果？** 服务器验证采集、占地和背包扣减；客户端只预览建筑和加载资源。 [服务器权威](../techniques/authority.md)
+- **退出后哪些状态必须保留？** 重连补附近区块；退出世界后保存稳定实体 ID、跨区建筑、容器与地形变化。 [存档与恢复](../techniques/save.md)
+
+<!-- dimensions:end -->
 
 ## 架构与操作链
 
@@ -54,6 +89,13 @@ flowchart LR
 - **按需** · [兴趣管理与视野过滤](../techniques/interest.md)　世界较大时按区域订阅发送附近变更。
 - **按需** · [实例化绘制与远近细节](../techniques/rendering.md)　植被重复且远景成本突出时采用实例化与远近细节。
 - **按需** · [程序化生成](../techniques/generation.md)　程序化地形需绑定种子与生成器版本。
+- **按需** · [资源与配置更新](../techniques/asset-updates.md)　新增地形资源需要在加载区块前安装兼容版本。
+- **按需** · [状态同步与快照复制](../techniques/state-sync.md)　联机时先传区块基线，再传附近建筑与容器的状态差量。
+
+### 可选框架
+
+- [YooAsset](../frameworks/yooasset.md)　按版本交付区块依赖，玩家建造差量另存。
+- [UniTask](../frameworks/unitask.md)　在玩家折返时取消过时的加载等待。
 
 <!-- map:end -->
 
