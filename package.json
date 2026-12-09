@@ -1,0 +1,24 @@
+{
+  "name": "game-tech-map",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run sync && vitepress dev docs",
+    "sync": "node scripts/catalog.mjs --write",
+    "check": "node scripts/catalog.mjs --check",
+    "test": "node --test tests/catalog.test.mjs",
+    "build": "npm run check && vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "dependencies": {
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.0",
+    "mermaid": "^11.12.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^14.1.0"
+  }
+}

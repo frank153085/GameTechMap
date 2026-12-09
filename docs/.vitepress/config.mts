@@ -1,0 +1,27 @@
+import { defineConfig } from 'vitepress'
+import { readCatalog } from '../../scripts/catalog.mjs'
+const { genres, techniques } = readCatalog()
+const links = (kind, pages) => pages.map(p => ({ text: p.title, link: '/' + kind + '/' + p.id }))
+const topicGroups = [...new Set(techniques.map(t => t.group))]
+export default defineConfig({
+  lang: 'zh-CN', title: 'GameTechMap', description: '从玩法找到架构、技术选择与原型验证方法。',
+  base: '/GameTechMap/', cleanUrls: false,
+  themeConfig: {
+    socialLinks: [{icon:'github', link:'https://github.com/frank153085/GameTechMap'}],
+    siteTitle: 'GameTechMap', nav: [{ text: '技术地图', link: '/' }, {text:'维护指南', link:'/contributing'}],
+    sidebar: [{ text: '游戏类型', collapsed: false, items: links('genres', genres) },
+      ...topicGroups.map(group => ({text:group, collapsed:true,items:links('techniques',techniques.filter(t=>t.group===group))}))],
+    outline: {label:'本页导航',level:[2,3]}, docFooter:{prev:'上一篇',next:'下一篇'},
+    sidebarMenuLabel:'目录', returnToTopLabel:'返回顶部', darkModeSwitchLabel:'外观',
+    search: {provider:'local'}
+  },
+  markdown: {
+    config(md) {
+      const original = md.renderer.rules.fence!
+      md.renderer.rules.fence = (tokens, i, options, env, self) => {
+        if (tokens[i].info.trim() !== 'mermaid') return original(tokens,i,options,env,self)
+        return '<ArchitectureDiagram :source="' + md.utils.escapeHtml(JSON.stringify(tokens[i].content)) + '" />'
+      }
+    }
+  }
+})
