@@ -13,7 +13,11 @@ export default defineConfig({
       ...topicGroups.map(group => ({text:group, collapsed:true,items:links('techniques',techniques.filter(t=>t.group===group))}))],
     outline: {label:'本页导航',level:[2,3]}, docFooter:{prev:'上一篇',next:'下一篇'},
     sidebarMenuLabel:'目录', returnToTopLabel:'返回顶部', darkModeSwitchLabel:'外观',
-    search: {provider:'local'}
+    search: { provider:'local', options:{ translations:{
+      button:{buttonText:'搜索',buttonAriaLabel:'搜索技术地图'},
+      modal:{displayDetails:'显示详情',resetButtonTitle:'清空搜索',noResultsText:'没有找到相关条目',
+        backButtonTitle:'返回',footer:{selectText:'选择',navigateText:'切换',closeText:'关闭'}}
+    }}}
   },
   markdown: {
     config(md) {
