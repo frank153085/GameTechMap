@@ -78,5 +78,6 @@
 - [Agones](docs/frameworks/agones.md)　在 Kubernetes 上编排专用游戏服务器进程与分配。
 - [Recast / Detour](docs/frameworks/recast.md)　生成导航网格，并在网格上查询可达多边形和路径。
 - [Box2D](docs/frameworks/box2d.md)　为二维刚体、碰撞和空间查询提供原生模拟能力。
+- [KBEngine-Nex](docs/frameworks/kbengine-nex.md)　以独立服务端运行共享世界的实体和空间，让 Unity 或 Unreal 客户端接收各自可见的变化。
 
 <!-- map:end -->

@@ -6,6 +6,8 @@ summary: "将资产变化和请求结果一起提交，令重试得到相同回�
 order: 20
 checked: '2026-12-09'
 frameworks:
+  - id: kbengine-nex
+    reason: "用交易断线重试区分实体写库与跨角色结算，项目负责唯一流水和成交回执。"
   - id: nakama
     reason: "将对局奖励和账号持久化之间的请求设计成可重试。"
 ---
@@ -41,6 +43,7 @@ frameworks:
 
 ### 可选框架
 
+- [KBEngine-Nex](../frameworks/kbengine-nex.md)　用交易断线重试区分实体写库与跨角色结算，项目负责唯一流水和成交回执。
 - [Nakama](../frameworks/nakama.md)　将对局奖励和账号持久化之间的请求设计成可重试。
 
 <!-- map:end -->

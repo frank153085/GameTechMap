@@ -50,6 +50,8 @@ dimensions:
     text: "重连先恢复地图归属和当前位置；登出后保存角色、背包与交易流水，重复请求沿用原结果。"
     topic: save
 frameworks:
+  - id: kbengine-nex
+    reason: "把共享城镇的空间模拟与角色持久化分开，检查进副本后的实体归属。"
   - id: et
     reason: "用跨地图移交验证客户端和 C# 服务端的消息边界。"
   - id: agones
@@ -109,6 +111,7 @@ flowchart LR
 
 ### 可选框架
 
+- [KBEngine-Nex](../frameworks/kbengine-nex.md)　把共享城镇的空间模拟与角色持久化分开，检查进副本后的实体归属。
 - [ET](../frameworks/et.md)　用跨地图移交验证客户端和 C# 服务端的消息边界。
 - [Agones](../frameworks/agones.md)　评估短生命周期副本的分配与退出。
 
@@ -119,6 +122,8 @@ flowchart LR
 - **Unity**　以跨平台客户端和独立逻辑服为前提时首选 Unity，客户端只消费可见实体和角色投影。地图与账本按职责分别实现。
 - **Unreal**　若三维战斗大量依赖引擎内角色逻辑，可用 Unreal 独立服务器承载副本，接同一套账号、背包和交易服务。
 - **框架边界**　Nakama 可提供会话和匹配等后端能力，PostgreSQL 可提供事务。角色跨图的单一写入权与资产规则需要项目定义。
+
+如果设计要求城镇在玩家离线后继续模拟，且 Unity 或 Unreal 客户端只接收附近角色的变化，可以评估独立的 [KBEngine-Nex 服务端](../frameworks/kbengine-nex.md)。先验证角色进副本后附近的人会看到什么，再单独验证重连时买到的装备能否找回。地图复制与交易提交各有自己的通过条件。
 
 ## 难点验证
 

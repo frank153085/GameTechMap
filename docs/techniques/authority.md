@@ -6,6 +6,8 @@ summary: "让客户端发送意图，由拥有状态的进程裁定结果。"
 order: 13
 checked: '2026-12-09'
 frameworks:
+  - id: kbengine-nex
+    reason: "划分 Base 实体与 Cell 实体的职责，验证传送后由哪个空间处理交互。"
   - id: purrnet
     reason: "用服务端写入的共享状态校验迟加入。"
   - id: fishnet
@@ -53,6 +55,7 @@ frameworks:
 
 ### 可选框架
 
+- [KBEngine-Nex](../frameworks/kbengine-nex.md)　划分 Base 实体与 Cell 实体的职责，验证传送后由哪个空间处理交互。
 - [PurrNet](../frameworks/purrnet.md)　用服务端写入的共享状态校验迟加入。
 - [FishNet](../frameworks/fishnet.md)　用同步类型表达房间确认的状态。
 - [Mirror](../frameworks/mirror.md)　通过 Command 提交意图，服务端更新 SyncVar。

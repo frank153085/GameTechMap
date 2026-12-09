@@ -6,6 +6,8 @@ summary: "按接收者生成对象和字段的可见集合。"
 order: 17
 checked: '2026-12-09'
 frameworks:
+  - id: kbengine-nex
+    reason: "用 Witness 跟踪进出视野的实体，再按权限区分可公开外观与私有背包。"
   - id: fishnet
     reason: "按观察者控制哪些网络对象进入同步。"
   - id: mirror
@@ -46,6 +48,7 @@ frameworks:
 
 ### 可选框架
 
+- [KBEngine-Nex](../frameworks/kbengine-nex.md)　用 Witness 跟踪进出视野的实体，再按权限区分可公开外观与私有背包。
 - [FishNet](../frameworks/fishnet.md)　按观察者控制哪些网络对象进入同步。
 - [Mirror](../frameworks/mirror.md)　核验对象可见性与私有字段的发送范围。
 
